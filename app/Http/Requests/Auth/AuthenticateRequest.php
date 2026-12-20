@@ -10,6 +10,7 @@ class AuthenticateRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
+     * @return bool
      */
     public function authorize(): bool
     {
@@ -18,15 +19,14 @@ class AuthenticateRequest extends FormRequest
 
     /**
      * Get the validation rules that apply to the request.
-     *
      * @return array, ValidationRule|array|string>
      */
     public function rules(): array
     {
-        return [
-            "email" => ["required", "email", "max:255", Rule::exists("user", "email")],
-            "password" => ["required", "string", "max:255"],
-            "remeber" => ["nu"]
+         return [
+            'email' => ['required', 'email'],
+            'password' => ['required', 'string'],
+            'remember' => ['nullable', 'boolean'],
         ];
     }
 }
