@@ -3,7 +3,7 @@ import 'vue-sonner/style.css';
 import { useForm } from '@inertiajs/vue3';
 
 import { store as actionForm } from '@/actions/App/Http/Controllers/Auth/LoginController';
-
+import { LoaderCircle } from 'lucide-vue-next';
 
 const form = useForm({
     email: '',
@@ -26,29 +26,22 @@ const handleSubmit = () => {
 
     <div class="flex min-h-screen bg-[#F8FAF5]">
         <!-- PAINEL ESQUERDO -->
-        <div class="hidden w-145 shrink-0 bg-linear-to-r from-[#17402C] via-[#1A5935] to-[#2E8144] lg:block">
-            <div class="flex h-full flex-col justify-between px-12 py-10">
-                <img
-                    src="/images/brand/realizze-animated.svg"
-                    alt="Realizze"
-                    class="h-7 w-auto self-start"
-                />
+        <div class="relative hidden w-145 shrink-0 overflow-hidden bg-[#08483E] lg:block">
+            <div class="relative z-10 flex h-full flex-col px-12 py-10">
+                <img src="/images/brand/realizze-animated.svg"alt="Realizze"class="h-7 w-auto self-start"/>
 
-                <blockquote class="flex flex-col gap-6">
+                <!-- Conteúdo centralizado -->
+                <blockquote class="flex flex-1 flex-col justify-center gap-6">
                     <p class="font-serif text-[44px] leading-14 font-medium tracking-[-0.01em] text-balance text-emerald-50 italic">
                         “Organize suas finanças, acompanhe seus gastos e conquiste seus objetivos.”
                     </p>
 
-                   <div class="h-px w-12 shrink-0 bg-linear-to-r from-gold-400 to-gold-400/0"></div>
+                    <div class="h-px w-12 shrink-0 bg-linear-to-r from-gold-400 to-gold-400/0"></div>
 
                     <p class="max-w-90 text-sm leading-6 text-emerald-100/80">
                         Controle total do seu dinheiro, em um só lugar.
                     </p>
                 </blockquote>
-
-                <p class="text-sm text-emerald-100/60 italic">
-                    © {{ new Date().getFullYear() }} Realizze. Todos os direitos reservados.
-                </p>
             </div>
         </div>
 
@@ -113,81 +106,174 @@ const handleSubmit = () => {
 
                 <!-- Formulário -->
                 <form class="flex flex-col gap-5" @submit.prevent="handleSubmit">
-                    <div class="flex flex-col gap-2">
-                        <label for="email" class="text-onyx-600 block text-xs leading-4 font-medium tracking-widest uppercase">
-                            E-mail
-                        </label>
-                        <div class="border-onyx-200 flex w-full items-center gap-2.5 rounded-sm border bg-white p-4 shadow-xs transition-[border-color,box-shadow] duration-200 focus-within:border-emerald-600  focus-within:ring-emerald-600/15">
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-onyx-400 size-4 shrink-0" aria-hidden="true">
-                                <path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" />
-                                <rect x="2" y="4" width="20" height="16" rx="2" />
-                            </svg>
-                            <input
-                                v-model="form.email"
-                                type="email"
-                                placeholder="seu@email.com"
-                                class="text-onyx-900 placeholder:text-onyx-400 w-full border-0 bg-transparent p-0
-                                text-[15px] leading-4.5 focus:ring-0 focus:outline-hidden"
-                            />
-                        </div>
+    <!-- E-mail -->
+    <div class="flex flex-col gap-2">
+        <label
+            for="email"
+            class="block text-xs leading-4 font-medium tracking-widest text-[#34594F] uppercase"
+        >
+            E-mail
+        </label>
 
-                        <p v-if="form.errors.email"class="text-sm text-red-600">
-                            {{ form.errors.email }}
-                        </p>
-                    </div>
+        <div
+            class="group flex w-full items-center gap-2.5 rounded-md border
+                   border-[#C8D8D3] bg-white p-4 shadow-xs
+                   transition-all duration-200
+                   hover:border-[#83B5A8]
+                   focus-within:border-[#0C5646]
+                   focus-within:ring-3
+                   focus-within:ring-[#0C5646]/10"
+        >
+            <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="size-4 shrink-0 text-[#648C81]
+                       transition-colors duration-200
+                       group-focus-within:text-[#0C5646]"
+                aria-hidden="true"
+            >
+                <path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" />
+                <rect x="2" y="4" width="20" height="16" rx="2" />
+            </svg>
 
-                    <div class="flex flex-col gap-2">
-                        <label for="password" class="text-onyx-600 block text-xs leading-4 font-medium tracking-widest uppercase">
-                            Senha
-                        </label>
-                        <div class="border-[#CCD7CB] flex w-full items-center gap-2.5 rounded-sm border bg-white p-4 shadow-xs transition-[border-color,box-shadow] duration-200 focus-within:border-emerald-600  focus-within:ring-emerald-600/15">
-                                <svg
-                                    xmlns="http://www.w3.org/2000/svg"
-                                    viewBox="0 0 24 24"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    stroke-width="2" stroke-linecap="round"
-                                    stroke-linejoin="round"
-                                    class="text-onyx-400 size-4 shrink-0"
-                                    aria-hidden="true"
-                                >
-                                <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
-                                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
-                            </svg>
-                            <input
-                                v-model="form.password"
-                                type="password"
-                                placeholder="••••••••"
-                                class="text-onyx-900 placeholder:text-onyx-400 w-full border-0 bg-transparent p-0
-                                text-[15px] leading-4.5 focus:ring-0 focus:outline-hidden"
-                            />
-                        </div>
+            <input
+                id="email"
+                v-model="form.email"
+                type="email"
+                autocomplete="email"
+                placeholder="seu@email.com"
+                class="w-full border-0 bg-transparent p-0
+                       text-[15px] leading-4.5 text-[#123C34]
+                       caret-[#0C5646]
+                       placeholder:text-[#829791]
+                       focus:ring-0 focus:outline-hidden"
+            />
+        </div>
 
-                        <p v-if="form.errors.password"class="text-sm text-red-600">
-                            {{ form.errors.password }}
-                        </p>
-                    </div>
+        <p v-if="form.errors.email" class="text-sm text-red-600">
+            {{ form.errors.email }}
+        </p>
+    </div>
 
-                    <div class="flex items-center justify-between">
-                        <label class="flex cursor-pointer items-center gap-2">
-                            <input v-model="form.remember" type="checkbox" name="remember" class="size-4 cursor-pointer rounded-md accent-emerald-700" />
-                            <span class="text-onyx-600 text-sm leading-4">Lembrar-me</span>
-                        </label>
+    <!-- Senha -->
+    <div class="flex flex-col gap-2">
+        <label
+            for="password"
+            class="block text-xs leading-4 font-medium tracking-widest text-[#34594F] uppercase"
+        >
+            Senha
+        </label>
 
-                        <a href="#esqueci" class="text-sm leading-5 font-medium text-emerald-700 hover:text-emerald-600 hover:underline">
-                            Esqueceu a senha?
-                        </a>
-                    </div>
+        <div
+            class="group flex w-full items-center gap-2.5 rounded-md border
+                   border-[#C8D8D3] bg-white p-4 shadow-xs
+                   transition-all duration-200
+                   hover:border-[#83B5A8]
+                   focus-within:border-[#0C5646]
+                   focus-within:ring-3
+                   focus-within:ring-[#0C5646]/10"
+        >
+            <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="size-4 shrink-0 text-[#648C81]
+                       transition-colors duration-200
+                       group-focus-within:text-[#0C5646]"
+                aria-hidden="true"
+            >
+                <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+            </svg>
 
-                    <button
-                        type="submit"
-                        class="mt-2 w-full rounded-sm bg-[#215E37] px-4 py-4 text-[15px] leading-4.5 font-semibold
-                        text-white transition-colors hover:bg-emerald-600 focus-visible:ring-4
-                        focus-visible:ring-emerald-600/30 focus-visible:outline-none"
-                    >
-                        Entrar
-                    </button>
-                </form>
+            <input
+                id="password"
+                v-model="form.password"
+                type="password"
+                autocomplete="current-password"
+                placeholder="••••••••"
+                class="w-full border-0 bg-transparent p-0
+                       text-[15px] leading-4.5 text-[#123C34]
+                       caret-[#0C5646]
+                       placeholder:text-[#829791]
+                       focus:ring-0 focus:outline-hidden"
+            />
+        </div>
+
+        <p v-if="form.errors.password" class="text-sm text-red-600">
+            {{ form.errors.password }}
+        </p>
+    </div>
+
+    <!-- Lembrar-me e recuperação de senha -->
+    <div class="flex items-center justify-between">
+        <label class="group flex cursor-pointer items-center gap-2">
+            <input
+                v-model="form.remember"
+                type="checkbox"
+                name="remember"
+                class="size-4 cursor-pointer rounded-sm
+                       accent-[#0C5646]
+                       focus-visible:ring-3
+                       focus-visible:ring-[#0C5646]/15
+                       focus-visible:ring-offset-2"
+            />
+
+            <span
+                class="text-sm leading-4 text-[#34594F]
+                       transition-colors duration-200
+                       group-hover:text-[#0C5646]"
+            >
+                Lembrar-me
+            </span>
+        </label>
+
+        <a
+            href="#esqueci"
+            class="text-sm leading-5 font-medium text-[#0C5646]
+                   transition-colors duration-200
+                   hover:text-[#08483E] hover:underline
+                   hover:underline-offset-4"
+        >
+            Esqueceu a senha?
+        </a>
+    </div>
+
+    <!-- Botão Entrar -->
+    <button
+        type="submit"
+        :disabled="form.processing"
+        class="mt-2 flex w-full cursor-pointer items-center
+               justify-center gap-2 rounded-md bg-[#0C5646]
+               px-4 py-4 text-[15px] leading-4.5
+               font-semibold text-white shadow-xs
+               transition-all duration-200
+               hover:bg-[#08483E]
+               hover:shadow-md hover:shadow-[#0C5646]/15
+               active:scale-[0.99] active:bg-[#063B33]
+               focus-visible:ring-4
+               focus-visible:ring-[#0C5646]/20
+               focus-visible:outline-none
+               disabled:cursor-not-allowed
+               disabled:opacity-60"
+    >
+        <LoaderCircle
+            v-if="form.processing"
+            class="size-4 animate-spin"
+        />
+
+        {{ form.processing ? 'Entrando...' : 'Entrar' }}
+    </button>
+</form>
 
                 <!-- Rodapé -->
                 <div class="flex flex-col items-center gap-4 text-center">
