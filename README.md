@@ -11,7 +11,7 @@
     <img
       src="./public/images/brand/realizze-animated-green.svg"
       alt="Realizze"
-      width="220"
+      width="380"
     />
   </picture>
 </p>
