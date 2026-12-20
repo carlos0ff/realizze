@@ -5,17 +5,43 @@ import { createInertiaApp } from "@inertiajs/vue3";
 import { resolvePageComponent } from "laravel-vite-plugin/inertia-helpers";
 
 import { ZiggyVue } from "ziggy-js";
+import { Toaster } from "vue-sonner";
 
+import "../css/app.css";
+import "vue-sonner/style.css";
 
 /**
- * Inicia o Inertia com Vue e Ziggy.
+ * Inicia o Inertia com Vue, Ziggy e Sonner.
  */
-createInertiaApp({
-    resolve: (name) => resolvePageComponent(`./pages/${name}.vue`, import.meta.glob<DefineComponent>("./pages/**/*.vue")),
+void createInertiaApp({
+    resolve: (name) =>
+        resolvePageComponent(
+            `./pages/${name}.vue`,
+            import.meta.glob<DefineComponent>("./pages/**/*.vue")
+        ),
+
     setup({ el, App, props, plugin }) {
-        createApp({ render: () => h(App, props) })
-            .use(plugin)
-            .use(ZiggyVue)
-            .mount(el);
+        createApp({
+            render: () => [
+                h(App, props),
+                h(Toaster, {
+                    position: "top-right",
+                    theme: "light",
+                    richColors: true,
+                    closeButton: true,
+                    duration: 4000,
+                    visibleToasts: 3,
+                    expand: false,
+                    offset: "24px",
+
+                    toastOptions: {
+                        style: {
+                            borderRadius: "12px",
+                            fontFamily: "Sora, sans-serif",
+                        },
+                    },
+                }),
+            ],
+        }).use(plugin).use(ZiggyVue).mount(el);
     },
 });
