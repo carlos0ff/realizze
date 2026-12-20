@@ -1,3 +1,3 @@
 <template>
-    <h2>Ola</h2>
+    <h2>Olá, Usuario</h2>
 </template>
