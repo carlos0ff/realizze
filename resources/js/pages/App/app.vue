@@ -1,3 +1,7 @@
+<script setup type="ts">
+
+</script>
+
 <template>
     <div style="padding: 40px; color: red;">
         <h1>Vue funcionando!</h1>
