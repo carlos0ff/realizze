@@ -29,9 +29,9 @@ const handleSubmit = () => {
         <div class="hidden w-145 shrink-0 bg-linear-to-r from-[#17402C] via-[#1A5935] to-[#2E8144] lg:block">
             <div class="flex h-full flex-col justify-between px-12 py-10">
                 <img
-                    src="/images/brand/realizze.svg"
+                    src="/images/brand/realizze-animated.svg"
                     alt="Realizze"
-                    class="h-10 w-auto self-start"
+                    class="h-7 w-auto self-start"
                 />
 
                 <blockquote class="flex flex-col gap-6">
@@ -130,6 +130,10 @@ const handleSubmit = () => {
                                 text-[15px] leading-4.5 focus:ring-0 focus:outline-hidden"
                             />
                         </div>
+
+                        <p v-if="form.errors.email"class="text-sm text-red-600">
+                            {{ form.errors.email }}
+                        </p>
                     </div>
 
                     <div class="flex flex-col gap-2">
@@ -158,6 +162,10 @@ const handleSubmit = () => {
                                 text-[15px] leading-4.5 focus:ring-0 focus:outline-hidden"
                             />
                         </div>
+
+                        <p v-if="form.errors.password"class="text-sm text-red-600">
+                            {{ form.errors.password }}
+                        </p>
                     </div>
 
                     <div class="flex items-center justify-between">
