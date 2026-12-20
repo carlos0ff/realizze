@@ -1,9 +1,19 @@
 <p align="center">
-  <img
-    src="./public/images/brand/realizze.svg"
-    alt="Realizze"
-    width="280"
-  />
+  <picture>
+    <source
+      media="(prefers-color-scheme: dark)"
+      srcset="./public/images/brand/realizze-animated.svg"
+    />
+    <source
+      media="(prefers-color-scheme: light)"
+      srcset="./public/images/brand/realizze-animated-green.svg"
+    />
+    <img
+      src="./public/images/brand/realizze-animated-green.svg"
+      alt="Realizze"
+      width="220"
+    />
+  </picture>
 </p>
 
 <br />
