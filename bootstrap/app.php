@@ -16,9 +16,14 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware) {
-
+        /** Usuários não autenticados */
         $middleware->redirectGuestsTo(
             fn (Request $request) => route('auth.login')
+        );
+
+        /** Usuários autenticados */
+        $middleware->redirectUsersTo(
+            fn (Request $request) => route('app')
         );
 
         $middleware->web(append: [
