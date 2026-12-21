@@ -1,12 +1,8 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./.github/wordmark-dark.svg">
-    <img src="./.github/wordmark.svg" width="540" alt="Realizze">
+    <img src="./.github/wordmark.svg" width="540" alt="Realizze — Gestão financeira pessoal">
   </picture>
-</p>
-
-<p align="center">
-  Organize suas finanças e acompanhe suas metas.
 </p>
 
 <p align="center">
