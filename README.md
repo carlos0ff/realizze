@@ -32,6 +32,8 @@ O **Realizze** é um projeto de gestão financeira pessoal. A proposta é reunir
 
 **Em desenvolvimento.** A versão atual permite entrar com e-mail e senha, manter a sessão e acessar uma área protegida. A página inicial e o painel ainda são telas provisórias.
 
+> **Uso de IA** — Desenvolvo o código do projeto sem IA. Usei IA para criar as imagens e editar este README.
+
 ## Primeiro acesso
 
 Depois de [iniciar o projeto](#execução-local) com o banco de demonstração, teste o fluxo em uma janela anônima.
