@@ -1,32 +1,18 @@
 <p align="center">
-  <img src="./.github/realizze-banner.svg" width="100%" alt="Realizze — Gestão financeira pessoal">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./.github/wordmark-dark.svg">
+    <img src="./.github/wordmark.svg" width="540" alt="Realizze">
+  </picture>
 </p>
 
 <p align="center">
-  <a href="https://github.com/carlos0ff/realizze/stargazers"><img src="https://img.shields.io/github/stars/carlos0ff/realizze?style=for-the-badge&labelColor=1f2328&label=Stars&logo=github&logoColor=white&color=e3b341" alt="Stars"></a>
-  <a href="https://github.com/carlos0ff/realizze/network/members"><img src="https://img.shields.io/github/forks/carlos0ff/realizze?style=for-the-badge&labelColor=1f2328&label=Forks&logo=git&logoColor=F05032&color=2f81f7" alt="Forks"></a>
-  <a href="https://github.com/carlos0ff/realizze/issues"><img src="https://img.shields.io/github/issues/carlos0ff/realizze?style=for-the-badge&labelColor=1f2328&label=Issues&logo=github&logoColor=white&color=3fb950" alt="Issues"></a>
+  <a href="https://github.com/carlos0ff/realizze/stargazers"><img src="https://img.shields.io/github/stars/carlos0ff/realizze?labelColor=1f2328&style=for-the-badge&color=e3b341&label=STARS&logo=github" alt="Stars"></a>
+  <a href="https://github.com/carlos0ff/realizze/network/members"><img src="https://img.shields.io/github/forks/carlos0ff/realizze?labelColor=1f2328&style=for-the-badge&color=2f81f7&label=FORKS&logo=git" alt="Forks"></a>
+  <a href="https://github.com/carlos0ff/realizze/issues"><img src="https://img.shields.io/github/issues/carlos0ff/realizze?labelColor=1f2328&style=for-the-badge&color=3fb950&label=ISSUES&logo=github" alt="Issues"></a>
   <a href="https://github.com/carlos0ff/realizze/blob/main/composer.json"><img src="https://img.shields.io/badge/License-MIT-f0883e?style=for-the-badge&labelColor=1f2328&label=License&logo=opensourceinitiative&logoColor=26843e&color=f0883e" alt="License MIT"></a>
-  <a href="https://github.com/carlos0ff/realizze/tree/main/app"><img src="https://img.shields.io/badge/Linguagem-PHP-777BB4?style=for-the-badge&labelColor=1f2328&label=Linguagem&logo=php&logoColor=9296CB&color=777BB4" alt="Linguagem PHP"></a>
 </p>
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Laravel%2013-FF2D20?style=for-the-badge&logo=laravel&logoColor=white" alt="Laravel 13">
-  <img src="https://img.shields.io/badge/Vue%203-35495E?style=for-the-badge&logo=vuedotjs&logoColor=4FC08D" alt="Vue 3">
-  <img src="https://img.shields.io/badge/Inertia.js-8553DD?style=for-the-badge&logo=inertia&logoColor=white" alt="Inertia.js">
-  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript">
-  <img src="https://img.shields.io/badge/Tailwind%20CSS%204-0F172A?style=for-the-badge&logo=tailwindcss&logoColor=38BDF8" alt="Tailwind CSS 4">
-  <img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white" alt="PostgreSQL">
-</p>
-
-<p align="center">
-  <a href="#primeiro-acesso">Primeiro acesso</a> ·
-  <a href="#execução-local">Execução local</a> ·
-  <a href="#rotas">Rotas</a> ·
-  <a href="#arquitetura">Arquitetura</a> ·
-  <a href="#próximas-etapas">Próximas etapas</a> ·
-  <a href="#como-contribuir">Contribuir</a>
-</p>
+# Realizze
 
 O **Realizze** é um projeto de gestão financeira pessoal. A proposta é reunir receitas e despesas para responder a duas perguntas do dia a dia. Quanto ainda posso gastar este mês? Quanto falta para alcançar minha meta?
 
