@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./.github/wordmark-dark.svg">
-    <img src="./.github/wordmark.svg" width="540" alt="Realizze — Gestão financeira pessoal">
+    <img src="./.github/wordmark.svg" width="540" alt="Realizze — Planeje hoje, realize amanhã.">
   </picture>
 </p>
 
