@@ -50,9 +50,9 @@ const handleSubmit = () => {
             <div class="flex w-full max-w-120 flex-col gap-10">
                 <div class="flex justify-center lg:hidden">
                     <img
-                        src="/images/brand/realizze-logo.png"
+                        src="/images/brand/realizze-animated-green.svg"
                         alt="Realizze"
-                        class="h-10 w-auto"
+                        class="h-13 w-auto"
                     />
                 </div>
 
