@@ -2,46 +2,86 @@
 
 namespace App\Http\Controllers\Auth;
 
-use  App\Http\Requests\Auth\AuthenticateRequest;
-
-use Illuminate\Http\RedirectResponse;
-
+use App\Http\Controllers\Controller;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Redirect;
-use Illuminate\Support\Facades\Session;
+use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\Str;
+use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
 
-class AuthenticateController
+class AuthenticateController extends Controller
 {
+
     /**
-     * Handle the incoming request.
-     * @return RedirectResponse
+     * Exibe a tela de login.
+     *
+     * @return Response Página Inertia "Auth/entrar".
      */
-    public function __invoke(AuthenticateRequest $request): RedirectResponse
+    public function index()
     {
+        return Inertia::render('Auth/entrar');
+    }
 
-        $validated = $request->validated();
+    /**
+     * Autentica o usuário com e-mail e senha.
+     * Limita a 5 tentativas por e-mail + IP e regenera a sessão após o login.
+     * @param  Request  $request  Dados `email`, `password` e `remember` (opcional).
+     * @return RedirectResponse Redireciona para a URL pretendida ou para `app`.
+     * @throws ValidationException Se os dados forem inválidos, as credenciais
+     *                             incorretas ou o limite de tentativas excedido.
+     */
+    public function store(Request $request)
+    {
+        $credentials = $request->validate([
+            'email' => ['required', 'email'],
+            'password' => ['required', 'string'],
+            'remember' => ['nullable', 'boolean'],
+        ]);
 
-        $credentials = [
-            "email" => $validated['email'],
-            "password" => $validated['password'],
-            // "remember" => $validated['remember'] ?? false,
-        ];
+        $key = Str::lower($credentials['email'])
+            .'|'.$request->ip();
 
-        if (Auth::attempt($credentials, $validated['remember'])) {
-           Session::regenerate();
+        if (RateLimiter::tooManyAttempts($key, 5)) {
+            $seconds = RateLimiter::availableIn($key);
 
-        //    Inertia::flash();
-
-           return  Redirect::route('app.app');
+            throw ValidationException::withMessages([
+                'email' => "Muitas tentativas. Tente novamente em {$seconds} segundos.",
+            ]);
         }
 
-        dump($request);
-        die;
+        if (! Auth::attempt([
+            'email' => $credentials['email'],
+            'password' => $credentials['password'],
+        ], $request->boolean('remember'))) {
 
-        return Redirect::back()
-            ->withErrors('Não foi possível processar sua solicitação. Tente novamente.')
-            ->withInput($request->only('email', 'remember'));
+            RateLimiter::hit($key, 60);
 
+            throw ValidationException::withMessages([
+                'email' => 'E-mail ou senha incorretos.',
+            ]);
+        }
+
+        RateLimiter::clear($key);
+
+        $request->session()->regenerate();
+
+        return redirect()->intended(route('app'));
+    }
+
+    /**
+     * Encerra a sessão do usuário autenticado.
+     * Faz o logout, invalida a sessão atual e regenera o token CSRF.
+     * @param  Request  $request  Requisição atual.
+     * @return RedirectResponse Redireciona para a rota `auth.login`.
+     */
+    public function destroy(Request $request)
+    {
+        Auth::logout();
+
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+
+        return redirect()->route('auth.login');
     }
 }

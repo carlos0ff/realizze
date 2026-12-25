@@ -25,7 +25,6 @@ class LoginController extends Controller
    /**
      * Autentica o usuário com e-mail e senha.
      * Limita a 5 tentativas por e-mail + IP e regenera a sessão após o login.
-     *
      * @param  Request  $request  Dados `email`, `password` e `remember` (opcional).
      * @return RedirectResponse Redireciona para a URL pretendida ou para `app`.
      * @throws ValidationException Se os dados forem inválidos, as credenciais
@@ -72,7 +71,6 @@ class LoginController extends Controller
      /**
      * Encerra a sessão do usuário autenticado.
      * Faz o logout, invalida a sessão atual e regenera o token CSRF.
-     *
      * @param  Request  $request  Requisição atual.
      * @return RedirectResponse Redireciona para a rota `auth.login`.
      */
