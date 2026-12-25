@@ -1,11 +1,11 @@
 <?php
 
-namespace App\Http\Controllers\.\App;
+namespace App\Http\Controllers\App;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 
 class SettingsController extends Controller
 {
-    //
+
 }
