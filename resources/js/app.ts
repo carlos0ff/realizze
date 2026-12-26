@@ -37,7 +37,7 @@ void createInertiaApp({
                     toastOptions: {
                         style: {
                             borderRadius: "12px",
-                            fontFamily: "Sora, sans-serif",
+                            fontFamily: "var(--font-sans)",
                         },
                     },
                 }),
