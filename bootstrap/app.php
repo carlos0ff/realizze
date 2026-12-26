@@ -23,7 +23,7 @@ return Application::configure(basePath: dirname(__DIR__))
 
         /** Usuários autenticados */
         $middleware->redirectUsersTo(
-            fn (Request $request) => route('app')
+            fn (Request $request) => route('app.home')
         );
 
         $middleware->web(append: [

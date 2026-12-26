@@ -3,30 +3,26 @@
 namespace App\Http\Controllers\App;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
-use Inertia\Inertia;
-use Laravel\Wayfinder\Route;
 
+use Inertia\Inertia;
+
+/**
+ *
+ */
 class AppController extends Controller
 {
-    /**
-     * App constructor.
-     */
-    public function index()
+    public function home(): \Inertia\Response
     {
-
-        $user = false;
-
-        if(!Auth::check()){
-            
-            return redirect()->route('auth.login');
-        }
-
         return Inertia::render('App/app');
     }
 
+    /**
+     *
+     */
+    public function dash()
+    {
 
+    }
 
 
 }
