@@ -8,6 +8,8 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Wallet extends Model
 {
+    protected $fillable = ['name', 'is_free'];
+
     protected function casts(): array
     {
         return ['is_free' => 'boolean'];
