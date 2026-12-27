@@ -12,9 +12,11 @@ use Inertia\Response;
 
 class BlogController extends Controller
 {
+    private const CARD_FIELDS = ['id', 'author_id', 'post_category_id', 'title', 'subtitle', 'slug', 'cover', 'published_at'];
+
     private function published(): Builder
     {
-        return Post::published()->with('category:id,title,slug');
+        return Post::published()->with(['category:id,title,slug', 'author:id,name,photo']);
     }
 
     public function home(Request $request): Response
@@ -31,11 +33,18 @@ class BlogController extends Controller
             ->when($query !== '', fn ($posts) => $posts->where(fn ($p) => $p
                 ->whereLike('title', "%{$query}%")->orWhereLike('subtitle', "%{$query}%")))
             ->latest('published_at')->latest('id')
-            ->paginate(7, ['id', 'post_category_id', 'title', 'subtitle', 'slug', 'cover', 'published_at'])
+            ->paginate(12, [...self::CARD_FIELDS, 'content'])
+            ->through(function (Post $post) {
+                $post->reading_minutes = max(1, (int) ceil(count(preg_split('/\s+/u', trim($post->content))) / 200));
+
+                return $post->makeHidden('content');
+            })
             ->withQueryString();
 
         return Inertia::render('Blog/index', [
             'posts' => $posts,
+            'popular' => $this->published()->where('views', '>', 0)
+                ->orderByDesc('views')->latest('published_at')->limit(4)->get(self::CARD_FIELDS),
             'categories' => PostCategory::whereIn('id', $this->published()->select('post_category_id'))
                 ->orderBy('title')->get(['title', 'slug']),
             'query' => $query,
@@ -43,11 +52,18 @@ class BlogController extends Controller
         ]);
     }
 
-    public function show(string $uri): Response
+    public function show(Request $request, string $uri): Response
     {
+        $post = $this->published()->where('slug', $uri)->firstOrFail([...self::CARD_FIELDS, 'content']);
+        if (! $request->isMethod('HEAD') && ! $request->prefetch() && ! $request->header('X-Inertia-Partial-Data')) {
+            Post::published()->whereKey($post->id)->toBase()->increment('views');
+        }
+
         return Inertia::render('Blog/post', [
-            'post' => $this->published()->where('slug', $uri)
-                ->firstOrFail(['title', 'subtitle', 'post_category_id', 'published_at', 'content', 'cover', 'slug']),
+            'post' => $post,
+            'related' => $this->published()->whereKeyNot($post->id)
+                ->orderByRaw('CASE WHEN post_category_id = ? THEN 0 ELSE 1 END', [$post->post_category_id])
+                ->latest('published_at')->latest('id')->limit(3)->get(self::CARD_FIELDS),
         ]);
     }
 
