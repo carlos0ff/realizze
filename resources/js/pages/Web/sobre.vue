@@ -1,3 +1,7 @@
+<script setup lang="ts">
+import PendingPage from '@/components/web/PendingPage.vue'
+</script>
+
 <template>
-    <h1>Sobre</h1>
+    <PendingPage title="Quem somos" />
 </template>

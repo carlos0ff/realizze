@@ -3,7 +3,7 @@
 namespace App\Http\Controllers\Web;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
+use App\Models\Post;
 use Inertia\Inertia;
 
 class WebController extends Controller
@@ -13,7 +13,11 @@ class WebController extends Controller
      */
     public function home()
     {
-        return Inertia::render('Web/home');
+        return Inertia::render('Web/home', [
+            'articles' => Post::published()->with('category:id,title,slug')
+                ->latest('published_at')->latest('id')->limit(8)
+                ->get(['id', 'title', 'subtitle', 'slug', 'cover', 'published_at', 'post_category_id']),
+        ]);
     }
 
     /**
