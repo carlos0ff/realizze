@@ -34,7 +34,7 @@ O **Realizze** é um projeto de gestão financeira pessoal. A proposta é reunir
 
 ### Aplicativo web
 
-![Visão geral do painel antes do primeiro lançamento, com saldo, fluxo do mês, contas, faturas e metas](./docs/screenshots/app.png)
+![Realizze no celular e no computador com dados de demonstração, saldo de R$ 2.600,00 e gráfico de entradas e saídas](./docs/screenshots/app.png)
 
 ## Primeiro acesso
 
