@@ -1,3 +1,7 @@
+<script setup lang="ts">
+import PendingPage from '@/components/web/PendingPage.vue'
+</script>
+
 <template>
-    <p>Esta página está em desenvolvimento.</p>
+    <PendingPage title="Termos de uso" />
 </template>
