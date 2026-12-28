@@ -5,7 +5,7 @@ import { register } from '@/wayfinder/routes/auth'
 </script>
 
 <template>
-    <section aria-labelledby="cta-title" class="mx-auto max-w-[1176px] bg-white px-5 pb-16 sm:px-8 lg:px-12 lg:pb-20">
+    <section aria-labelledby="cta-title" class="site-wrap bg-white pb-14 lg:pb-20">
         <div class="relative isolate grid overflow-hidden rounded-3xl border border-white/15 bg-[#073c35] text-white md:grid-cols-[1fr_1.06fr]">
             <svg aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10 size-full" viewBox="0 0 1080 420" preserveAspectRatio="none">
                 <path v-for="n in 6" :key="n" :transform="'translate(0 ' + n * 18 + ')'"

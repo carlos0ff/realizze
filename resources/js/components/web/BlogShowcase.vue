@@ -92,7 +92,7 @@ onUnmounted(() => {
 
 <template>
     <section id="blog" aria-labelledby="blog-heading" aria-roledescription="carrossel" class="overflow-hidden bg-white">
-        <div class="mx-auto max-w-[1176px] px-5 py-14 sm:px-8 lg:px-12 lg:py-20">
+        <div class="site-wrap py-14 lg:py-20">
             <div class="mb-9 flex flex-wrap items-center justify-between gap-5">
                 <div class="max-w-xl">
                     <h2 id="blog-heading" class="text-3xl font-bold tracking-tight text-[#014C3C] sm:text-[34px]">
@@ -139,17 +139,13 @@ onUnmounted(() => {
 
 <style scoped>
 ul {
-    margin-right: -1.25rem;
-    padding-right: 1.25rem;
     scrollbar-width: none;
 }
 li { flex-basis: min(86%, 340px); }
 @media (min-width: 640px) {
-    ul { margin-right: -2rem; padding-right: 2rem; }
     li { flex-basis: 45%; }
 }
 @media (min-width: 1024px) {
-    ul { margin-right: clamp(-10rem, 540px - 50vw, -3rem); padding-right: 3rem; }
     li { flex-basis: min(29%, 324px); }
 }
 </style>
