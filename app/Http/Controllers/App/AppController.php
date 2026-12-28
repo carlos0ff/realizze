@@ -5,6 +5,7 @@ namespace App\Http\Controllers\App;
 use App\Http\Controllers\Controller;
 use App\Models\Category;
 use App\Models\Invoice;
+use App\Models\Plan;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
@@ -51,10 +52,23 @@ class AppController extends Controller
         ];
         $relations = ['wallet:id,name', 'category:id,name'];
         $prefs = DB::table('dashboard_preferences')->where($scope)->first();
+        if ($prefs?->layout) {
+            $prefs->layout = json_decode($prefs->layout, true, flags: JSON_THROW_ON_ERROR);
+        }
         $pending = (clone $entries)->where('status', 'unpaid')->where('type', 'expense');
-        $alerts = (clone $pending)->where('due_at', '<=', today()->addDays(7))->orderBy('due_at')->get()
-            ->map(fn ($i) => ['id' => $i->id, 'title' => $i->description, 'date' => $i->due_at->format('d/m/Y'),
-                'period' => $i->due_at->format('Y-m'), 'unread' => ! $prefs?->read_at || $i->updated_at > now()->parse($prefs->read_at) || $i->due_at->copy()->subDays(7) > now()->parse($prefs->read_at)]);
+        $alerts = (clone $pending)->whereNull('alert_dismissed_at')->where('due_at', '<=', today()->addDays(7))
+            ->with('category:id,name')->get()->map(function (Invoice $i) use ($prefs) {
+                $start = $i->due_at->copy()->subDays(7);
+                $issued = $start->max($i->updated_at ?? $start);
+
+                return [
+                    'id' => $i->id, 'title' => $i->description, 'date' => $i->due_at->format('d/m/Y'),
+                    'period' => $i->due_at->format('Y-m'), 'due' => $i->due_at->toDateString(),
+                    'category' => $i->category->name, 'card' => $i->card_label,
+                    'issued' => $issued->toDateTimeString(),
+                    'unread' => ! $prefs?->read_at || $issued->gt($prefs->read_at),
+                ];
+            })->sortByDesc('issued')->values();
 
         return Inertia::render('App/App', [
             'name' => $user->name, 'email' => $user->email, 'today' => today()->toDateString(),
@@ -71,7 +85,8 @@ class AppController extends Controller
             'goals' => DB::table('saving_goals')->where($scope)->orderBy('id')->get(),
             'transfers' => $transfers->whereBetween('date', $range)->latest('date')->get(),
             'preferences' => $prefs, 'alerts' => ($prefs->alerts ?? true) ? $alerts : [],
-            'plans' => DB::table('plans')->where('status', 'active')->get(),
+            'plans' => Plan::available(),
+            'comparePlan' => $request->integer('compare') ?: null,
             'plan' => DB::table('subscriptions')->join('plans', 'plans.id', '=', 'subscriptions.plan_id')->where('subscriptions.user_id', $user->id)
                 ->where('subscriptions.status', 'active')->latest('subscriptions.started_at')->first(['plans.name', 'plans.price', 'plans.period_label', 'subscriptions.next_due_at', 'subscriptions.payment_status']),
         ]);
@@ -93,6 +108,16 @@ class AppController extends Controller
             $id = $request->integer('id');
             $prefs = DB::table('dashboard_preferences');
             switch ($action) {
+                case 'layout':
+                    $layout = $request->validate([
+                        'cards' => 'present|array|list|max:6',
+                        'cards.*' => 'string|distinct|in:bills,wallets,cards,spending,goals,limits',
+                        'chart' => 'required|boolean',
+                        'recent' => 'required|boolean',
+                        'compact' => 'required|boolean',
+                    ]);
+                    $prefs->updateOrInsert($scope, ['layout' => json_encode($layout, JSON_THROW_ON_ERROR)]);
+                    break;
                 case 'demo':
                     abort_unless($scope['demo'], 422);
                     $this->examples($request);
@@ -106,6 +131,11 @@ class AppController extends Controller
                     break;
                 case 'read':
                     $prefs->updateOrInsert($scope, ['read_at' => now()]);
+                    break;
+                case 'dismiss':
+                    $invoice = $entries->where('type', 'expense')->where('status', 'unpaid')
+                        ->where('due_at', '<=', today()->addDays(7))->findOrFail($id);
+                    DB::table('invoices')->where('id', $invoice->id)->update(['alert_dismissed_at' => now()]);
                     break;
                 case 'plan':
                     $prefs->updateOrInsert($scope, $request->validate(['preferred_plan' => ['present', 'nullable', 'integer', Rule::exists('plans', 'id')->where('status', 'active')]]));
@@ -149,11 +179,15 @@ class AppController extends Controller
                     ]);
                     $data['wallet_id'] ??= DB::table('wallets')->insertGetId($scope + ['name' => $scope['demo'] ? 'Principal • Exemplo' : 'Principal', 'is_free' => true, 'created_at' => now(), 'updated_at' => now()]);
                     $item = $id ? $entries->where('recurrence', 'single')->whereNull('parent_id')->findOrFail($id) : new Invoice;
-                    $user->invoices()->save($item->forceFill($data + ['status' => 'paid']));
+                    $user->invoices()->save($item->forceFill($data + ['status' => 'paid', 'alert_dismissed_at' => null]));
                     break;
                 default: abort(422);
             }
         });
+
+        if (in_array($action, ['dismiss', 'layout'], true)) {
+            return back();
+        }
 
         return to_route('app.home', array_filter(['demo' => $scope['demo'] ? 1 : null, 'period' => $request->input('period')]));
     }

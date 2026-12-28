@@ -67,6 +67,23 @@ class DashboardTest extends TestCase
             ->where("balances.$a", -12.34)->where("balances.$b", 12.34)->has('activities.data', 0));
     }
 
+    public function test_public_and_private_plans_share_prices_without_creating_a_subscription(): void
+    {
+        $this->withoutVite();
+        $this->artisan('migrate')->assertSuccessful();
+        $this->seed(FinanceSeeder::class);
+        $yearly = DB::table('plans')->where('name', 'PRO')->where('period', '1year')->value('id');
+        $inactive = DB::table('plans')->where('status', 'inactive')->value('id');
+        $this->get('/planos')->assertInertia(fn (Assert $p) => $p->component('Web/Planos')
+            ->where('signedIn', false)->has('plans', 2)->where('plans.1.id', $yearly));
+        $user = User::factory()->create();
+        $this->actingAs($user)->post('/app/movimentacoes', ['action' => 'plan', 'preferred_plan' => $yearly])->assertRedirect();
+        $this->post('/app/movimentacoes', ['action' => 'plan', 'preferred_plan' => $inactive])->assertSessionHasErrors('preferred_plan');
+        $this->get('/app?compare='.$yearly)->assertInertia(fn (Assert $p) => $p->has('plans', 2)
+            ->where('preferences.preferred_plan', $yearly)->where('comparePlan', $yearly));
+        $this->assertDatabaseMissing('subscriptions', ['user_id' => $user->id]);
+    }
+
     public function test_demo_dashboard_is_isolated_and_tracks_expenses(): void
     {
         $this->withoutVite();
@@ -78,9 +95,22 @@ class DashboardTest extends TestCase
         $post('demo')->assertRedirect();
         $this->get('/app')->assertInertia(fn (Assert $p) => $p->has('wallets', 0)->has('activities.data', 0)->has('goals', 0));
         $url = '/app?demo=1';
+        $layout = ['cards' => ['goals', 'bills'], 'chart' => true, 'recent' => false, 'compact' => true];
+        $post('layout', $layout)->assertRedirect();
+        $post('layout', ['cards' => ['bills', 'bills']] + $layout)->assertSessionHasErrors('cards.1');
+        $this->get($url)->assertInertia(fn (Assert $p) => $p
+            ->where('preferences.layout.cards.0', 'goals')
+            ->where('preferences.layout.recent', false)
+            ->where('preferences.layout.compact', true));
+        $this->get('/app')->assertInertia(fn (Assert $p) => $p->where('preferences', null));
         $this->get($url)->assertInertia(fn (Assert $p) => $p->has('wallets', 2)->has('activities.data', 8)->has('cards', 2)->has('goals', 1)->has('bills', 3)
             ->where('balances', fn ($v) => collect($v)->sum() == 2600));
         $id = auth()->user()->invoices()->where('description', 'Energia elétrica')->sole()->id;
+        $this->post('/app/movimentacoes', ['action' => 'dismiss', 'id' => $id])->assertNotFound();
+        $this->get($url)->assertInertia(fn (Assert $p) => $p->where('alerts', fn ($rows) => collect($rows)->contains('id', $id)));
+        $post('dismiss', ['id' => $id])->assertRedirect();
+        $this->get($url)->assertInertia(fn (Assert $p) => $p->has('bills', 3)
+            ->where('alerts', fn ($rows) => ! collect($rows)->contains('id', $id)));
         $this->post('/app/movimentacoes', ['action' => 'pay', 'id' => $id])->assertNotFound();
         $post('read')->assertRedirect();
         $post('pay', ['id' => $id])->assertRedirect();
