@@ -1,9 +1,14 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { Link } from '@inertiajs/vue3'
-import { ArrowRight, BriefcaseBusiness, Check, ChevronDown, ListPlus, MousePointer2, ShoppingBasket, Tags, Wallet, Zap } from 'lucide-vue-next'
+import { ArrowLeft, RotateCw, LayoutDashboard, CalendarDays, CreditCard, Target, Settings, ArrowRight, BriefcaseBusiness, Check, ChevronDown, ListPlus, MousePointer2, ShoppingBasket, Tags, Wallet, Zap } from 'lucide-vue-next'
 import { register } from '@/wayfinder/routes/auth'
 import { recursos } from '@/wayfinder/routes/web'
+
+const navigation = [
+    [LayoutDashboard, 'Visão geral'], [ListPlus, 'Movimentações'], [Wallet, 'Contas'],
+    [CreditCard, 'Cartões'], [CalendarDays, 'Vencimentos'], [Target, 'Metas'], [Settings, 'Configurações'],
+] as const
 
 const steps = [
     { icon: ListPlus, title: 'Registre uma receita ou despesa', text: 'Informe o valor, a data e a conta que você usou.' },
@@ -106,24 +111,24 @@ onUnmounted(() => {
 </script>
 
 <template>
-    <section aria-labelledby="entries-title" class="bg-menta text-onyx-950">
-        <div class="site-wrap grid items-center gap-12 py-14 lg:grid-cols-2 lg:py-20">
+    <section aria-labelledby="entries-title" class="overflow-hidden bg-petroleo text-white">
+        <div class="site-wrap grid items-center gap-12 py-14 lg:grid-cols-[42%_minmax(0,1fr)] lg:py-20">
             <div>
-                <div class="flex items-center gap-3 text-petroleo">
+                <div class="flex items-center gap-3 text-dourado">
                     <ListPlus aria-hidden="true" class="size-6" />
-                    <span class="rounded-full bg-brand-100 px-4 py-2 text-xs font-bold tracking-widest uppercase">Lançamentos manuais</span>
+                    <span class="rounded-full bg-white/10 px-4 py-2 text-xs font-bold tracking-widest text-white uppercase">Lançamentos manuais</span>
                 </div>
                 <h2 id="entries-title" class="mt-6 text-3xl leading-tight font-semibold tracking-tight sm:text-[2.4rem]">Suas contas em dia</h2>
-                <p class="mt-3 text-lg leading-relaxed text-onyx-700">Anote o que entra e sai da sua conta sem precisar conectar o Realizze ao banco.</p>
+                <p class="mt-3 text-lg leading-relaxed text-brand-100">Anote o que entra e sai da sua conta sem precisar conectar o Realizze ao banco.</p>
                 <ol class="my-10 space-y-8">
                     <li v-for="(item, i) in steps" :key="item.title" class="flex gap-4 sm:gap-6">
-                        <span class="grid size-12 shrink-0 place-items-center rounded-full bg-petroleo text-white transition-shadow duration-500"
-                            :class="{ 'ring-4 ring-brand-200 text-dourado': step === i }">
+                        <span class="grid size-12 shrink-0 place-items-center rounded-full bg-white/10 transition-shadow duration-500"
+                            :class="{ 'ring-4 ring-white/20 text-dourado': step === i }">
                             <component :is="item.icon" aria-hidden="true" class="size-6" :stroke-width="1.6" />
                         </span>
                         <div>
                             <h3 class="text-lg font-semibold tracking-tight sm:text-xl">{{ item.title }}</h3>
-                            <p class="mt-1 max-w-sm leading-6 text-onyx-700">{{ item.text }}</p>
+                            <p class="mt-1 max-w-sm leading-6 text-brand-100">{{ item.text }}</p>
                         </div>
                     </li>
                 </ol>
@@ -131,60 +136,81 @@ onUnmounted(() => {
                     <Link :href="register()" class="inline-flex items-center justify-center gap-3 rounded-xl bg-dourado px-5 py-4 transition-colors hover:bg-gold-400">
                         Testar grátis por 7 dias <ArrowRight aria-hidden="true" class="size-4" />
                     </Link>
-                    <Link :href="recursos()" class="rounded-xl border border-onyx-300 px-5 py-4 transition-colors hover:bg-white">Ver recursos</Link>
+                    <Link :href="recursos()" class="rounded-xl border border-white/60 px-5 py-4 text-white transition-colors hover:bg-white hover:text-petroleo">Ver recursos</Link>
                 </div>
             </div>
 
-            <figure ref="preview" class="relative mx-auto w-full max-w-lg text-petroleo">
-                <figcaption class="sr-only">Exemplos de lançamentos manuais. As despesas de mercado e energia reduzem o saldo e a renda de um trabalho freelance aumenta o saldo.</figcaption>
-                <div aria-hidden="true" class="mx-auto mb-10 flex w-[94%] items-center justify-center text-xs font-semibold sm:text-base">
-                    <span class="grid h-12 w-[39%] place-items-center rounded-full border-2 border-dourado">
-                        <img src="/images/brand/realizze-green.svg" alt="" class="w-20 sm:w-26" />
-                    </span>
-                    <span class="relative flex-1 border-t-2 border-dashed border-dourado">
-                        <span class="marker absolute -top-2 size-3.5 rounded-full bg-dourado ring-4 ring-menta transition-all duration-700 motion-reduce:transition-none" :style="{ left: ['5%', '42%', '82%'][step] }"></span>
-                    </span>
-                    <span class="flex h-12 w-[39%] items-center justify-center gap-2 rounded-full border-2 border-dourado"><Wallet class="size-5" /> Meu saldo</span>
-                </div>
-                <div aria-hidden="true" class="relative grid place-items-center py-6">
-                    <div class="absolute inset-0 grid gap-4">
-                        <div v-for="n in 3" :key="n" class="rounded-xl bg-brand-100 p-5">
-                            <div class="h-4 w-1/3 rounded bg-menta"></div>
-                            <div class="mt-5 h-1.5 rounded bg-menta"></div>
-                            <div class="mt-3 h-1.5 w-4/5 rounded bg-menta"></div>
-                        </div>
+            <figure ref="preview" class="window relative mx-auto w-full max-w-[820px] overflow-hidden rounded-3xl border border-white/15 bg-[#101215] text-white shadow-2xl lg:mx-0">
+                <figcaption class="sr-only">Simulação de lançamento no Realizze. O cursor preenche o valor, escolhe a categoria e confirma a atualização do saldo.</figcaption>
+                <div aria-hidden="true">
+                    <div class="flex h-10 items-center gap-2 bg-[#080a0c] pl-6">
+                        <span v-for="n in 3" :key="n" class="size-2.5 rounded-full bg-slate-600"></span>
                     </div>
-                    <div class="relative w-[92%] max-w-[350px] rounded-2xl bg-white p-5 shadow-xl shadow-petroleo/10 sm:p-7">
-                        <div :key="entry.name" class="entry-heading flex items-center gap-3">
-                            <span class="grid size-11 place-items-center rounded-full" :class="entry.cents > 0 ? 'bg-brand-100' : 'bg-gold-100'"><component :is="entry.icon" class="size-5" /></span>
-                            <div><p class="font-bold">{{ entry.name }}</p><p class="text-xs text-onyx-700">Conta corrente</p></div>
-                            <div class="ml-auto flex gap-1">
-                                <span v-for="(item, index) in examples" :key="item.name" class="h-1.5 rounded-full transition-all duration-500 motion-reduce:transition-none" :class="current === index ? 'w-5 bg-petroleo' : 'w-1.5 bg-brand-200'"></span>
+                    <div class="flex items-center gap-3 border-b border-white/10 bg-[#181b1f] px-4 py-2 text-slate-400">
+                        <ArrowLeft class="size-4" /><ArrowRight class="size-4" /><RotateCw class="size-3.5" />
+                        <span class="flex-1 rounded-full bg-black/40 px-4 py-1 text-xs">Realizze / Movimentações</span>
+                    </div>
+                    <div class="flex min-w-0">
+                        <div class="sidebar hidden shrink-0 flex-col border-r border-white/10 p-3 text-xs text-slate-300 sm:flex">
+                            <img src="/images/brand/realizze.svg" alt="" class="mb-7 ml-2 mt-3 w-23" />
+                            <div v-for="[icon,label] in navigation" :key="label" class="flex items-center gap-2.5 rounded-lg px-2 py-3"
+                                :class="{'bg-emerald-400/15 font-semibold text-emerald-300': label === 'Movimentações'}">
+                                <component :is="icon" class="size-4"/>{{ label }}
                             </div>
+                            <span class="mt-auto flex items-center gap-2 p-2"><span class="grid size-7 place-items-center rounded-full bg-emerald-200 font-bold text-petroleo">JC</span> José Carlos</span>
                         </div>
-                        <div class="relative mt-6 space-y-3 text-sm">
-                            <div class="flex h-12 items-center justify-between rounded-lg border px-3 transition-colors" :class="time >= 850 && step === 0 ? 'border-brand-600' : 'border-onyx-200'">
-                                <span>{{ entry.cents > 0 ? 'Receita' : 'Despesa' }}</span>
-                                <span class="border-r-2 pr-1 font-semibold tabular-nums" :class="[entry.cents > 0 ? 'text-income' : 'text-expense', time >= 850 && step === 0 ? 'border-brand-700' : 'border-transparent']">{{ amount }}</span>
+                        <div class="min-w-0 flex-1 bg-[#171a1e] p-3 sm:p-6">
+                            <div class="mb-5 flex flex-wrap items-center justify-between gap-2">
+                                <span class="text-lg font-bold sm:text-xl">Movimentações</span>
+                                <span class="rounded-full bg-white/5 px-3 py-1 text-xs text-slate-300">Demonstração</span>
                             </div>
-                            <div class="relative flex h-12 items-center justify-between rounded-lg border px-3 transition-colors" :class="open ? 'border-brand-600' : 'border-onyx-200'">
-                                <span>Categoria</span>
-                                <span class="flex items-center gap-1 font-semibold">{{ selected ? entry.options[entry.choice] : 'Selecionar' }} <ChevronDown class="size-4 transition-transform" :class="{ 'rotate-180': open }" /></span>
-                                <div class="absolute inset-x-0 top-full z-10 mt-1 origin-top rounded-lg border border-brand-100 bg-white p-1 shadow-lg transition-transform duration-200 motion-reduce:transition-none" :class="open ? 'scale-y-100' : 'scale-y-0'">
-                                    <div v-for="(option, index) in entry.options" :key="option" class="flex h-9 items-center justify-between rounded-md px-3 transition-colors" :class="{ 'bg-brand-100': time >= 4250 && index === entry.choice }">
-                                        {{ option }} <Check v-if="index === entry.choice && selected" class="size-4" />
+                            <div class="flex gap-6 border-b border-white/10 text-xs text-slate-400">
+                                <span class="border-b-2 border-emerald-400 pb-3 font-semibold text-emerald-300">Novo lançamento</span>
+                                Histórico
+                            </div>
+                            <div class="mt-5 flex items-start gap-4">
+                                <div class="min-w-0 flex-1 rounded-2xl border border-white/10 bg-[#202429] p-3 sm:p-5">
+                                    <div :key="entry.name" class="entry-heading flex items-center gap-3">
+                                        <span class="grid size-11 place-items-center rounded-full" :class="entry.cents > 0 ? 'bg-emerald-400/15 text-emerald-300' : 'bg-amber-400/15 text-amber-300'"><component :is="entry.icon" class="size-5" /></span>
+                                        <div><p class="font-bold">{{ entry.name }}</p><p class="text-xs text-slate-400">Conta corrente</p></div>
+                                        <div class="ml-auto flex gap-1">
+                                            <span v-for="(item, index) in examples" :key="item.name" class="h-1.5 rounded-full transition-all duration-500 motion-reduce:transition-none" :class="current === index ? 'w-5 bg-emerald-400' : 'w-1.5 bg-white/20'"></span>
+                                        </div>
+                                    </div>
+                                    <div class="relative mt-6 space-y-3 text-xs sm:text-sm">
+                                        <div class="flex h-12 items-center justify-between rounded-lg border px-3 transition-colors" :class="time >= 850 && step === 0 ? 'border-emerald-400' : 'border-white/15'">
+                                            <span>{{ entry.cents > 0 ? 'Receita' : 'Despesa' }}</span>
+                                            <span class="border-r-2 pr-1 font-semibold tabular-nums" :class="[entry.cents > 0 ? 'text-emerald-300' : 'text-rose-300', time >= 850 && step === 0 ? 'border-emerald-400' : 'border-transparent']">{{ amount }}</span>
+                                        </div>
+                                        <div class="relative flex h-12 items-center justify-between rounded-lg border px-3 transition-colors" :class="open ? 'border-emerald-400' : 'border-white/15'">
+                                            <span>Categoria</span>
+                                            <span class="flex items-center gap-1 font-semibold">{{ selected ? entry.options[entry.choice] : 'Selecionar' }} <ChevronDown class="size-4 transition-transform" :class="{ 'rotate-180': open }" /></span>
+                                            <div class="absolute inset-x-0 top-full z-10 mt-1 origin-top rounded-lg border border-white/15 bg-[#242b31] p-1 shadow-lg transition-transform duration-200 motion-reduce:transition-none" :class="open ? 'scale-y-100' : 'scale-y-0'">
+                                                <div v-for="(option, index) in entry.options" :key="option" class="flex h-9 items-center justify-between rounded-md px-3 transition-colors" :class="{ 'bg-emerald-400/15 text-emerald-300': time >= 4250 && index === entry.choice }">
+                                                    {{ option }} <Check v-if="index === entry.choice && selected" class="size-4" />
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="flex h-12 items-center justify-center gap-2 rounded-lg font-semibold transition-all duration-300"
+                                            :class="[saved ? 'bg-emerald-400/15 text-emerald-300' : 'bg-dourado text-petroleo', { 'scale-95': pressing && selected && !saved }]">
+                                            <Check v-if="saved" class="confirmation size-4" />
+                                            {{ saved ? 'Lançamento confirmado' : 'Confirmar lançamento' }}
+                                        </div>
+                                        <MousePointer2 :style="pointer" class="pointer-events-none absolute z-20 size-7 origin-top-left fill-petroleo text-white drop-shadow-sm transition-[left,top,scale] duration-[650ms,650ms,140ms] ease-in-out motion-reduce:hidden" :class="{ 'scale-75': pressing }" :stroke-width="1.5" />
+                                        <div class="mt-5 rounded-xl bg-[#104e40] p-4 text-white">
+                                            <p class="text-xs">{{ saved ? 'Saldo atualizado' : 'Saldo anterior' }}</p>
+                                            <p class="mt-1 text-xl font-bold tabular-nums">{{ currency.format(balance / 100) }}</p>
+                                        </div>
                                     </div>
                                 </div>
-                            </div>
-                            <div class="flex h-12 items-center justify-center gap-2 rounded-lg font-semibold transition-all duration-300"
-                                :class="[saved ? 'bg-brand-100' : 'bg-dourado', { 'scale-95': pressing && selected && !saved }]">
-                                <Check v-if="saved" class="confirmation size-4" />
-                                {{ saved ? 'Lançamento confirmado' : 'Confirmar lançamento' }}
-                            </div>
-                            <MousePointer2 :style="pointer" class="pointer-events-none absolute z-20 size-7 origin-top-left fill-petroleo text-white drop-shadow-sm transition-[left,top,scale] duration-[650ms,650ms,140ms] ease-in-out motion-reduce:hidden" :class="{ 'scale-75': pressing }" :stroke-width="1.5" />
-                            <div class="mt-5 rounded-xl bg-petroleo p-4 text-white">
-                                <p class="text-xs">{{ saved ? 'Saldo atualizado' : 'Saldo anterior' }}</p>
-                                <p class="mt-1 text-xl font-bold tabular-nums">{{ currency.format(balance / 100) }}</p>
+                                <div class="history hidden w-48 shrink-0 rounded-xl border border-white/10 bg-[#202429] p-4">
+                                    <p class="mb-2 text-sm font-semibold">Neste exemplo</p>
+                                    <div v-for="(item, i) in examples" :key="item.name" class="flex items-center gap-2 border-t border-white/10 py-4 text-xs text-slate-300">
+                                        <component :is="item.icon" class="size-4" />
+                                        {{ item.name }}
+                                        <Check v-if="i < current || (i === current && saved)" class="ml-auto size-4 text-emerald-300"/>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -195,6 +221,19 @@ onUnmounted(() => {
 </template>
 
 <style scoped>
+.window { container-type: inline-size; }
+@media (min-width: 1024px) {
+    .window { width: calc(100% + 48px); }
+}
+@media (min-width: 1200px) {
+    .window { width: calc(100% + 206px); max-width: 920px; }
+}
+@container (min-width: 785px) {
+    .history { display: block; }
+}
+@media (max-width: 1023px) {
+    .window { max-width: 760px; }
+}
 @media (prefers-reduced-motion: no-preference) {
     .entry-heading { animation: slide-in .55s ease-out; }
     .confirmation { animation: confirm .45s ease-out; }
