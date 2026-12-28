@@ -19,7 +19,7 @@ const menuOpen = ref(false)
 
 <template>
     <header class="relative z-20 bg-petroleo text-sm text-white" @keydown.esc="menuOpen = false">
-        <div class="mx-auto flex h-[60px] max-w-[1360px] items-center justify-between gap-2 px-4 sm:px-8 lg:px-12">
+        <div class="site-wrap flex h-[60px] items-center justify-between gap-2">
             <Link :href="home()" aria-label="Realizze, página inicial" class="shrink-0">
                 <img
                     src="/images/brand/realizze.svg"

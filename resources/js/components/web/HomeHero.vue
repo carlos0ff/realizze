@@ -7,7 +7,7 @@ import FinancePreview from './FinancePreview.vue'
 
 <template>
     <section aria-labelledby="hero-title" class="bg-petroleo text-white">
-        <div class="mx-auto grid max-w-[1360px] items-center gap-10 px-5 py-12 sm:px-8 lg:grid-cols-[45%_55%] lg:gap-0 lg:px-12 lg:py-14">
+        <div class="site-wrap grid items-center gap-10 py-12 lg:grid-cols-[45%_55%] lg:gap-0 lg:py-14">
             <div>
                 <h1 id="hero-title" class="text-[clamp(2.4rem,4.5vw,4rem)] leading-[1.08] font-semibold tracking-[-0.05em]">
                     Organize suas<br />finanças com<br />

@@ -107,7 +107,7 @@ onUnmounted(() => {
 
 <template>
     <section aria-labelledby="entries-title" class="bg-menta text-onyx-950">
-        <div class="mx-auto grid max-w-[1176px] items-center gap-12 px-5 py-16 sm:px-8 lg:grid-cols-2 lg:px-12 lg:py-22">
+        <div class="site-wrap grid items-center gap-12 py-14 lg:grid-cols-2 lg:py-20">
             <div>
                 <div class="flex items-center gap-3 text-petroleo">
                     <ListPlus aria-hidden="true" class="size-6" />

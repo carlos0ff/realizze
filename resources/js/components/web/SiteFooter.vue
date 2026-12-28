@@ -25,7 +25,7 @@ const groups = [
 
 <template>
     <footer class="bg-[#014C3C] text-sm text-white">
-        <div class="mx-auto max-w-[1176px] px-5 pt-14 sm:px-8 lg:px-12 lg:pt-16">
+        <div class="site-wrap pt-14 lg:pt-16">
             <div class="grid grid-cols-2 gap-9 pb-12 sm:grid-cols-3 lg:grid-cols-[2fr_1fr_1fr_1fr]">
                 <div class="col-span-full lg:col-span-1">
                     <Link :href="home()" class="inline-block" aria-label="Realizze, início">

@@ -134,7 +134,7 @@ function selectFeature(index: number) {
 
 <template>
     <section id="recursos" aria-labelledby="features-title" class="bg-white text-profundo">
-        <div class="mx-auto max-w-[1176px] px-5 py-16 sm:px-8 lg:px-12 lg:py-22">
+        <div class="site-wrap py-14 lg:py-20">
             <div ref="track" class="track">
             <div ref="panel" class="panel">
             <p class="mb-3 text-sm font-semibold text-floresta">Recursos do Realizze</p>
