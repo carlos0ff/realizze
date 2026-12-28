@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Web;
 
 use App\Http\Controllers\Controller;
+use App\Models\Plan;
 use App\Models\Post;
 use Inertia\Inertia;
 
@@ -13,7 +14,7 @@ class WebController extends Controller
      */
     public function home()
     {
-        return Inertia::render('Web/home', [
+        return Inertia::render('Web/Home', [
             'articles' => Post::published()->with('category:id,title,slug')
                 ->latest('published_at')->latest('id')->limit(8)
                 ->get(['id', 'title', 'subtitle', 'slug', 'cover', 'published_at', 'post_category_id']),
@@ -26,7 +27,7 @@ class WebController extends Controller
     public function resources()
     {
 
-        return Inertia::render('Web/recursos');
+        return Inertia::render('Web/Recursos');
     }
 
     /**
@@ -34,7 +35,10 @@ class WebController extends Controller
      */
     public function plans()
     {
-        return Inertia::render('Web/planos');
+        return Inertia::render('Web/Planos', [
+            'plans' => Plan::available(),
+            'signedIn' => auth()->check(),
+        ]);
     }
 
     /**
@@ -42,7 +46,7 @@ class WebController extends Controller
      */
     public function about()
     {
-        return Inertia::render('Web/sobre');
+        return Inertia::render('Web/Sobre');
     }
 
     /**
@@ -50,6 +54,6 @@ class WebController extends Controller
      */
     public function terms()
     {
-         return Inertia::render('Web/termos');
+         return Inertia::render('Web/Termos');
     }
 }

@@ -29,27 +29,13 @@ import { index as blog } from '@/wayfinder/routes/blog'
                         </li>
                     </ul>
                 </div>
-                <div aria-hidden="true" class="relative mx-auto aspect-[5/3] w-full max-w-xl self-end">
-                    <img src="/images/features/accounts.png" alt="" class="absolute top-0 right-[7%] w-[41%] rounded-2xl shadow-2xl shadow-petroleo/15" />
-                    <svg viewBox="0 0 440 330" class="absolute bottom-0 left-0 w-[80%]" fill="none">
-                        <path fill="#b9efd3" d="M42 330C-40 195 65 94 176 138C267 174 246 34 335 77C407 112 344 252 264 330Z"/>
-                        <path fill="#073b33" d="M105 117C67 100 73 70 94 57C80 11 132 3 151 23C183 3 219 33 213 63Q242 111 181 136L114 162Z"/>
-                        <path fill="#aa573c" d="M142 85L130 141L172 166L190 139L173 93Z"/>
-                        <path fill="#d77c54" d="M141 68Q170 78 191 50L209 88L218 99L209 103Q205 143 172 124L145 101C121 108 120 78 141 84Z"/>
-                        <path stroke="#073b33" stroke-linecap="round" stroke-width="3" d="M189 87q5 6 10 0m-8 24q7 4 13-1"/>
-                        <path stroke="#efb82f" stroke-width="9" d="M121 87C103 17 179 18 194 46"/>
-                        <rect x="108" y="71" width="34" height="49" rx="17" fill="#efb82f" transform="rotate(-12 108 71)"/>
-                        <path fill="#009b68" d="M63 330Q3 272 88 169L130 134Q157 167 185 138L229 158L272 105Q346 123 302 201Q272 246 227 221L248 330Z"/>
-                        <path fill="#014c3c" d="M177 330Q318 193 387 237Q420 256 379 330H329L348 288L271 330Z"/>
-                        <path stroke="#004b38" stroke-width="2" d="M98 194L77 253L160 276M181 330L111 310M225 219L209 192M132 111C-11 91 -15 217 101 205S167 252 175 277"/>
-                        <path stroke="#97eac0" stroke-width="3" d="M121 142Q147 184 193 146M251 130l24 15m-29-8 23 15M146 270l-14 41"/>
-                        <g transform="translate(196 219) skewX(-19)">
-                            <rect width="49" height="82" rx="9" fill="#06342e"/>
-                            <circle cx="10" cy="10" r="4" fill="#579589"/>
-                        </g>
-                        <path fill="#d77c54" d="M143 278L179 252Q190 245 195 252L176 269L203 261Q214 260 208 272L186 293L152 303Z"/>
-                    </svg>
-                </div>
+                <img
+                    src="/images/realizze-quem-somos.svg"
+                    width="720"
+                    height="432"
+                    alt="Carteira com um cartão-postal de montanhas e um avião de papel"
+                    class="mx-auto w-full max-w-xl"
+                />
             </div>
         </section>
         <section class="mx-auto grid max-w-7xl items-center gap-8 px-5 py-14 sm:px-10 md:grid-cols-[2fr_3fr] md:gap-14 lg:gap-24 lg:py-16">

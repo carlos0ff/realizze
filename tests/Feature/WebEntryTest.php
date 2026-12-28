@@ -10,7 +10,7 @@ class WebEntryTest extends TestCase
     {
         $this->withoutVite()->get('/')
             ->assertOk()
-            ->assertViewHas('page', fn ($page) => $page['component'] === 'Web/home');
+            ->assertViewHas('page', fn ($page) => $page['component'] === 'Web/Home');
     }
 
     public function test_guest_can_follow_the_app_redirect_to_login(): void
@@ -18,6 +18,6 @@ class WebEntryTest extends TestCase
         $this->withoutVite()->get('/app')->assertRedirect('/auth/entrar');
         $this->get('/auth/entrar')
             ->assertOk()
-            ->assertViewHas('page', fn ($page) => $page['component'] === 'Auth/entrar');
+            ->assertViewHas('page', fn ($page) => $page['component'] === 'Auth/Entrar');
     }
 }
