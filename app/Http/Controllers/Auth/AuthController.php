@@ -17,7 +17,7 @@ class AuthController extends Controller
 {
     public function create(Request $request): Response
     {
-        return Inertia::render('Auth/entrar', ['status' => $request->session()->get('status')]);
+        return Inertia::render('Auth/Entrar', ['status' => $request->session()->get('status')]);
     }
 
     public function store(AuthenticateRequest $request): RedirectResponse

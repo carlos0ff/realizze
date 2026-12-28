@@ -21,7 +21,7 @@ class PasswordRecoveryController extends Controller
 {
     public function create(): Response
     {
-        return Inertia::render('Auth/recuperar');
+        return Inertia::render('Auth/Recuperar');
     }
 
     public function prepare(Request $request): RedirectResponse
@@ -37,7 +37,7 @@ class PasswordRecoveryController extends Controller
     {
         $email = $request->session()->get('recovery.email');
 
-        return $email ? Inertia::render('Auth/confirmar', compact('email')) : to_route('auth.password.request');
+        return $email ? Inertia::render('Auth/Confirmar', compact('email')) : to_route('auth.password.request');
     }
 
     public function send(Request $request): RedirectResponse
@@ -76,7 +76,7 @@ class PasswordRecoveryController extends Controller
             return to_route('auth.password.request');
         }
 
-        return Inertia::render('Auth/verificar', ['email' => $request->session()->get('recovery.email')]);
+        return Inertia::render('Auth/Verificar', ['email' => $request->session()->get('recovery.email')]);
     }
 
     public function verify(Request $request): RedirectResponse
@@ -121,7 +121,7 @@ class PasswordRecoveryController extends Controller
             return to_route('auth.password.request');
         }
 
-        return Inertia::render('Auth/redefinir');
+        return Inertia::render('Auth/Redefinir');
     }
 
     public function update(Request $request): RedirectResponse

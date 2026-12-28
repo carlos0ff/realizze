@@ -16,7 +16,7 @@ class RegisterController extends Controller
 {
     public function create(): Response
     {
-        return Inertia::render('Auth/cadastrar');
+        return Inertia::render('Auth/Cadastrar');
     }
 
     public function store(Request $request): RedirectResponse

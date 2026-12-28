@@ -5,14 +5,20 @@ import AuthSidePanel from './AuthSidePanel.vue'
 import { home } from '@/wayfinder/routes/web'
 import { login } from '@/wayfinder/routes/auth'
 
-defineProps<{ title: string; subtitle: string; step?: number; signup?: boolean }>()
+defineProps<{
+    title: string;
+    subtitle: string;
+    step?: number;
+    signup?: boolean
+}>()
 </script>
 
 <template>
     <Head :title="title + ' — Realizze'" />
     <div class="auth flex min-h-dvh text-profundo">
         <AuthSidePanel v-if="!signup" :step="step" />
-        <aside v-else class="relative hidden w-[39%] max-w-[700px] flex-col overflow-hidden bg-petroleo px-[4vw] py-12 text-white lg:flex">
+
+        <aside v-else class="relative hidden w-[39%] max-w-175 flex-col overflow-hidden bg-petroleo px-[4vw] py-12 text-white lg:flex">
             <Link :href="home()" aria-label="Realizze, início">
                 <img src="/images/brand/realizze-animated.svg" alt="Realizze" class="h-10" />
             </Link>

@@ -15,7 +15,7 @@ const steps = [
 </script>
 
 <template>
-    <aside class="relative isolate hidden w-[39%] max-w-[700px] flex-col overflow-hidden bg-petroleo px-[4vw] font-sans text-white lg:flex">
+    <aside class="relative isolate hidden w-[39%] max-w-175 flex-col overflow-hidden bg-petroleo px-[4vw] font-sans text-white lg:flex">
         <Link :href="home()" aria-label="Realizze, início" class="self-start">
             <img src="/images/brand/realizze.svg" alt="Realizze" width="128" />
         </Link>
