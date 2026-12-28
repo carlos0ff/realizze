@@ -122,3 +122,5 @@ O Laravel controla as rotas e a sessão. O Inertia conecta cada rota à página 
 ## Como contribuir
 
 Consulte as [issues abertas](https://github.com/carlos0ff/realizze/issues) ou descreva uma melhoria. Ao abrir um pull request, inclua os passos para testar a mudança e, se alterar a interface, uma captura de tela.
+
+
