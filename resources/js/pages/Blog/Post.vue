@@ -4,11 +4,11 @@ import { ArrowRight, CalendarDays, Clock, Link2, Mail } from 'lucide-vue-next'
 import { computed, ref } from 'vue'
 import { index } from '@/wayfinder/routes/blog'
 import { register } from '@/wayfinder/routes/auth'
-import BlogLayout from './BlogLayout.vue'
-import ArticleCard from './ArticleCard.vue'
-import ArticleCover from './ArticleCover.vue'
-import ArticleAuthor from './ArticleAuthor.vue'
-import { articleDate, type Article } from './article'
+import BlogLayout from '@/components/blog/BlogLayout.vue'
+import ArticleCard from '@/components/blog/ArticleCard.vue'
+import ArticleCover from '@/components/blog/ArticleCover.vue'
+import ArticleAuthor from '@/components/blog/ArticleAuthor.vue'
+import { articleDate, type Article } from '@/lib/blog/article'
 
 const props = defineProps<{ post: Article & { content: string }; related: Article[] }>()
 const minutes = computed(() => Math.max(1, Math.ceil(props.post.content.trim().split(/\s+/).length / 200)))

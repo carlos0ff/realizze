@@ -2,8 +2,8 @@
 import { Link } from '@inertiajs/vue3'
 import { ArrowLeft, ArrowRight } from 'lucide-vue-next'
 import { computed, onMounted, onUnmounted, ref } from 'vue'
-import ArticleCover from '@/pages/Blog/ArticleCover.vue'
-import type { Article } from '@/pages/Blog/article'
+import ArticleCover from '@/components/blog/ArticleCover.vue'
+import type { Article } from '@/lib/blog/article'
 import { index, show } from '@/wayfinder/routes/blog'
 
 const props = defineProps<{ articles: Article[] }>()

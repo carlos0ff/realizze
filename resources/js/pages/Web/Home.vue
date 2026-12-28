@@ -10,7 +10,7 @@ import HomeCta from '@/components/web/HomeCta.vue';
 import HomeTestimonials from '@/components/web/HomeTestimonials.vue';
 import HomeBenefits from '@/components/web/HomeBenefits.vue';
 import SiteFooter from '@/components/web/SiteFooter.vue';
-import type { Article } from '@/pages/Blog/article';
+import type { Article } from '@/lib/blog/article';
 
 defineProps<{ articles: Article[] }>();
 

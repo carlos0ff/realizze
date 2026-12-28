@@ -6,19 +6,27 @@ import { home, recursos, planos, quemSomos, termos } from '@/wayfinder/routes/we
 import { login, register } from '@/wayfinder/routes/auth'
 import { index } from '@/wayfinder/routes/blog'
 
-defineProps<{ query?: string; category?: string }>()
+const props = defineProps<{
+    query?: string
+    category?: string
+    categories?: { title: string; slug: string }[]
+}>()
+const term = ref(props.query ?? '')
+const topic = ref(props.category ?? '')
+const trigger = ref<HTMLButtonElement>()
 const searching = ref(false)
 const input = ref<HTMLInputElement>()
 async function toggleSearch() {
     searching.value = !searching.value
     await nextTick()
-    input.value?.focus()
+    if (searching.value) input.value?.focus()
+    else trigger.value?.focus()
 }
 </script>
 
 <template>
     <div class="min-h-screen bg-[#fefdf9] text-[#15202e]">
-        <header class="relative z-10 bg-[#fefdf9] border-b border-black/10 shadow-xs" @keydown.esc="searching = false">
+        <header class="relative z-10 bg-[#fefdf9] border-b border-black/10 shadow-xs" @keydown.esc="searching && toggleSearch()">
             <div class="mx-auto flex max-w-315 flex-wrap items-center justify-between gap-3 px-4 py-4 text-sm font-medium sm:px-10 md:min-h-21">
                 <Link :href="index()" class="flex items-end gap-2 text-xs">
                     <img
@@ -48,12 +56,15 @@ async function toggleSearch() {
 
                 <div class="flex items-center gap-2">
                     <button
-                        class="cursor-pointer rounded-full border border-black/20 p-2 hover:bg-menta"
-                        aria-label="Buscar artigos"
+                        ref="trigger"
+                        class="grid size-10 cursor-pointer place-items-center rounded-full transition-colors"
+                        :class="searching ? 'bg-petroleo text-white' : 'bg-menta text-petroleo hover:bg-petroleo hover:text-white'"
+                        aria-controls="blog-search"
+                        :aria-label="searching ? 'Fechar busca' : 'Buscar artigos'"
                         :aria-expanded="searching"
                         @click="toggleSearch"
                     >
-                        <component :is="searching ? X : Search" class="size-4" />
+                        <component :is="searching ? X : Search" class="size-5" />
                     </button>
                     <Link
                         :href="home()"
@@ -63,20 +74,44 @@ async function toggleSearch() {
                 </div>
             </div>
 
-            <form v-if="searching" role="search" :action="index.url()" class="mx-auto flex max-w-xl gap-2 px-5 pb-4">
-                <input v-if="category" type="hidden" name="category" :value="category" />
-                <input
-                    ref="input"
-                    name="q"
-                    :value="query"
-                    type="search"
-                    maxlength="100"
-                    aria-label="Termo de busca"
-                    placeholder="Buscar no blog" class="min-w-0 flex-1 rounded-lg border border-onyx-300 px-4"
-                />
-                <button class="cursor-pointer rounded-lg bg-petroleo px-5 py-3 text-sm text-white">
-                    Buscar
-                </button>
+            <form
+                v-show="searching"
+                id="blog-search"
+                role="search"
+                :action="index.url()"
+                class="mx-auto max-w-3xl px-4 pt-1 pb-6 sm:px-8"
+                @submit="if (!term.trim() && !topic) { $event.preventDefault(); input?.focus() }"
+            >
+                <div class="flex items-center gap-2 rounded-2xl border border-petroleo/20 bg-white p-1.5 pl-3 shadow-sm transition focus-within:border-floresta focus-within:ring-4 focus-within:ring-floresta/10 sm:gap-3 sm:pl-5">
+                    <Search aria-hidden="true" class="size-5 shrink-0 text-floresta" />
+                    <input
+                        ref="input"
+                        v-model="term"
+                        name="q"
+                        type="search"
+                        maxlength="100"
+                        aria-label="Termo de busca"
+                        placeholder="Buscar artigos"
+                        class="min-w-0 flex-1 bg-transparent py-2 text-base outline-none placeholder:text-slate-500"
+                    />
+                    <button class="cursor-pointer rounded-xl bg-petroleo px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-floresta sm:px-7">
+                        Buscar
+                    </button>
+                </div>
+                <input v-if="topic" type="hidden" name="category" :value="topic" />
+                <div v-if="categories?.length" role="group" aria-label="Filtrar por tema" class="mt-4 flex flex-wrap justify-center gap-2">
+                    <button
+                        v-for="item in [{ title: 'Todos os temas', slug: '' }, ...categories]"
+                        :key="item.slug"
+                        type="button"
+                        :aria-pressed="topic === item.slug"
+                        class="cursor-pointer rounded-full border px-3.5 py-2 text-xs font-medium transition-colors sm:text-sm"
+                        :class="topic === item.slug ? 'border-petroleo bg-petroleo text-white' : 'border-petroleo/15 bg-white text-petroleo hover:bg-menta'"
+                        @click="topic = item.slug"
+                    >
+                        {{ item.title }}
+                    </button>
+                </div>
             </form>
         </header>
 

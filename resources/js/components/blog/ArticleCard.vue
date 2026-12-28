@@ -4,7 +4,7 @@ import { Clock } from 'lucide-vue-next'
 import { show } from '@/wayfinder/routes/blog'
 import ArticleCover from './ArticleCover.vue'
 import ArticleAuthor from './ArticleAuthor.vue'
-import { articleDate, type Article } from './article'
+import { articleDate, type Article } from '@/lib/blog/article'
 
 defineProps<{ post: Article }>()
 

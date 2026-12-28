@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { defaultAuthor, type Article } from './article'
+import { defaultAuthor, type Article } from '@/lib/blog/article'
 
 const props = defineProps<{
     author: Article['author']
