@@ -41,7 +41,7 @@ class BlogController extends Controller
             })
             ->withQueryString();
 
-        return Inertia::render('Blog/index', [
+        return Inertia::render('Blog/Index', [
             'posts' => $posts,
             'popular' => $this->published()->where('views', '>', 0)
                 ->orderByDesc('views')->latest('published_at')->limit(4)->get(self::CARD_FIELDS),
@@ -59,7 +59,7 @@ class BlogController extends Controller
             Post::published()->whereKey($post->id)->toBase()->increment('views');
         }
 
-        return Inertia::render('Blog/post', [
+        return Inertia::render('Blog/Post', [
             'post' => $post,
             'related' => $this->published()->whereKeyNot($post->id)
                 ->orderByRaw('CASE WHEN post_category_id = ? THEN 0 ELSE 1 END', [$post->post_category_id])

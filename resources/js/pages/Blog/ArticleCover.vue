@@ -9,6 +9,9 @@ const photos: Record<string, string> = {
 </script>
 
 <template>
-    <img :src="post.cover || photos[post.category?.slug ?? ''] || photos.planejamento"
-        alt="" decoding="async" class="block size-full object-cover" />
+    <img
+        :src="post.cover || photos[post.category?.slug ?? ''] || photos.planejamento"
+        alt="" decoding="async"
+        class="block size-full object-cover"
+    />
 </template>
