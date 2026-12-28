@@ -2,8 +2,8 @@
 import { Link } from '@inertiajs/vue3'
 import { Search, X } from 'lucide-vue-next'
 import { nextTick, ref } from 'vue'
-import { home, recursos, planos, quemSomos, termos } from '@/wayfinder/routes/web'
-import { login, register } from '@/wayfinder/routes/auth'
+import { home } from '@/wayfinder/routes/web'
+import SiteFooter from '@/components/web/SiteFooter.vue'
 import { index } from '@/wayfinder/routes/blog'
 
 const props = defineProps<{
@@ -25,7 +25,7 @@ async function toggleSearch() {
 </script>
 
 <template>
-    <div class="min-h-screen bg-[#fefdf9] text-[#15202e]">
+    <div class="flex min-h-screen flex-col bg-[#fefdf9] text-[#15202e]">
         <header class="relative z-10 bg-[#fefdf9] border-b border-black/10 shadow-xs" @keydown.esc="searching && toggleSearch()">
             <div class="mx-auto flex max-w-315 flex-wrap items-center justify-between gap-3 px-4 py-4 text-sm font-medium sm:px-10 md:min-h-21">
                 <Link :href="index()" class="flex items-end gap-2 text-xs">
@@ -115,41 +115,11 @@ async function toggleSearch() {
             </form>
         </header>
 
-        <slot />
+        <div class="grow">
+            <slot />
+        </div>
 
-        <footer class="bg-[#2d5042] text-white">
-            <div class="mx-auto grid max-w-278 grid-cols-2 gap-8 px-6 py-12 text-sm md:grid-cols-[2fr_1fr_1fr_1fr]">
-                <div class="col-span-2 md:col-span-1">
-                    <Link :href="home()">
-                        <img
-                            class="w-32"
-                            src="/images/brand/realizze.svg"
-                            alt="Realizze"
-                        />
-                    </Link>
-                    <p class="mt-3 text-white/80">Planeje hoje, realize amanhã.</p>
-                </div>
-                <div>
-                    <strong>Institucional</strong>
-                    <Link :href="quemSomos()">Quem somos</Link>
-                    <Link :href="index()">Blog</Link>
-                </div>
-                <div>
-                    <strong>Realizze</strong>
-                    <Link :href="recursos()">Recursos</Link>
-                    <Link :href="planos()">Planos</Link>
-                    <Link :href="termos()">Termos de uso</Link>
-                </div>
-                <div>
-                    <strong>Minha conta</strong>
-                    <Link :href="login()">Entrar</Link>
-                    <Link :href="register()">Criar conta</Link>
-                </div>
-            </div>
-            <p class="pb-7 text-center text-xs text-white/75">
-                © {{ new Date().getFullYear() }} Realizze
-            </p>
-        </footer>
+        <SiteFooter />
     </div>
 </template>
 
@@ -175,15 +145,6 @@ async function toggleSearch() {
 
 .header-link:is(:hover, :focus-visible, [aria-current='page']) > span::after {
     transform: scaleX(1);
-}
-
-footer a {
-    display: block;
-    margin-top: .75rem;
-}
-
-footer a:hover {
-    text-decoration: underline;
 }
 
 @media (prefers-reduced-motion: reduce) {
