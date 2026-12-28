@@ -1,8 +1,6 @@
 <script setup lang="ts">
 import { Link } from '@inertiajs/vue3'
-import { ArrowUp } from 'lucide-vue-next'
 import { home, recursos, planos, quemSomos, termos } from '@/wayfinder/routes/web'
-import { login, register } from '@/wayfinder/routes/auth'
 import { index as blog } from '@/wayfinder/routes/blog'
 
 const links = [
@@ -11,30 +9,22 @@ const links = [
     { label: 'Recursos', href: recursos() },
     { label: 'Planos', href: planos() },
     { label: 'Blog', href: blog() },
+    { label: 'Termos de uso', href: termos() },
 ]
 </script>
 
 <template>
-    <footer class="border-t border-petroleo/10 bg-[#fdfcf8] text-profundo">
-        <div class="site-wrap py-10 lg:py-12">
-            <div class="flex flex-col items-center justify-between gap-7 lg:flex-row">
-                <Link :href="home()" aria-label="Realizze, início">
-                    <img src="/images/brand/realizze-green.svg" alt="Realizze" class="w-40" />
+    <footer class="border-t border-slate-200 bg-white text-slate-800">
+        <div class="mx-auto max-w-[1160px] px-5 sm:px-8">
+            <div class="flex flex-col items-center gap-6 border-b border-slate-200 py-9 lg:flex-row lg:gap-8 xl:gap-10">
+                <Link :href="home()" aria-label="Realizze, início" class="flex shrink-0 items-center lg:h-24 lg:border-r lg:border-slate-200 lg:pr-8 xl:pr-10">
+                    <img src="/images/brand/realizze-green.svg" alt="Realizze" class="w-36" />
                 </Link>
-                <nav aria-label="Rodapé" class="flex flex-wrap justify-center gap-x-6 gap-y-4 xl:gap-x-10">
+                <nav aria-label="Rodapé" class="flex flex-wrap justify-center gap-x-5 gap-y-4 text-sm font-medium sm:gap-x-6 xl:gap-x-8 xl:text-base">
                     <Link v-for="link in links" :key="link.label" :href="link.href">{{ link.label }}</Link>
-                    <a href="#perguntas-frequentes">Dúvidas</a>
+                    <a :href="home.url() + '#perguntas-frequentes'">Dúvidas</a>
                 </nav>
-                <Link :href="register()" class="rounded-lg bg-petroleo px-6 py-3 font-bold text-white transition-colors hover:bg-profundo">
-                    Começar agora
-                </Link>
-            </div>
-            <div class="mt-9 flex flex-col items-center gap-5 text-sm text-profundo/80 lg:mt-12 lg:flex-row lg:gap-8">
-                <p class="text-center leading-relaxed lg:mr-auto lg:text-left">
-                    Controle suas finanças pessoais com o Realizze.<br />
-                    © {{ new Date().getFullYear() }} Realizze. Todos os direitos reservados.
-                </p>
-                <div class="flex gap-1">
+                <div class="flex shrink-0 gap-3.5 lg:ml-auto">
                     <a href="https://www.instagram.com/carlos0ffs_/" aria-label="Instagram de José Carlos" target="_blank" rel="noopener noreferrer" class="social">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="size-5" aria-hidden="true">
                             <rect x="3" y="3" width="18" height="18" rx="5" />
@@ -47,18 +37,16 @@ const links = [
                         </svg>
                     </a>
                 </div>
-                <nav aria-label="Conta e informações" class="flex flex-wrap items-center justify-center gap-x-6 gap-y-4">
-                    <Link :href="login()">Acessar conta</Link>
-                    <Link :href="termos()">Termos de uso</Link>
-                    <a href="#inicio" class="inline-flex items-center gap-2">Voltar ao topo <ArrowUp aria-hidden="true" class="size-4" /></a>
-                </nav>
             </div>
+            <p class="py-6 text-center text-[13px] text-slate-600">
+                © {{ new Date().getFullYear() }} Realizze. Todos os direitos reservados.
+            </p>
         </div>
     </footer>
 </template>
 
 <style scoped>
-nav a:hover {
+nav a:is(:hover, :focus-visible) {
     color: #014c3c;
     text-decoration: underline;
     text-underline-offset: 5px;
@@ -66,12 +54,16 @@ nav a:hover {
 .social {
     display: grid;
     place-items: center;
-    width: 40px;
-    height: 40px;
+    width: 36px;
+    height: 36px;
+    color: #475569;
+    border: 1px solid #cbd5e1;
     border-radius: 50%;
+    transition: color .2s, border-color .2s;
 }
-.social:hover {
+.social svg { width: 16px; height: 16px; }
+.social:is(:hover, :focus-visible) {
     color: #014c3c;
-    background: #e7f4ea;
+    border-color: currentColor;
 }
 </style>
