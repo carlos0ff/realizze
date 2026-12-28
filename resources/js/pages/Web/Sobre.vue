@@ -3,8 +3,7 @@ import { Head, Link } from '@inertiajs/vue3'
 import { ArrowRight, CalendarCheck, Target } from 'lucide-vue-next'
 import SiteHeader from '@/components/web/SiteHeader.vue'
 import { register } from '@/wayfinder/routes/auth'
-import { home, recursos, termos } from '@/wayfinder/routes/web'
-import { index as blog } from '@/wayfinder/routes/blog'
+import SiteFooter from '@/components/web/SiteFooter.vue'
 </script>
 
 <template>
@@ -63,14 +62,5 @@ import { index as blog } from '@/wayfinder/routes/blog'
             </div>
         </section>
     </main>
-    <footer class="bg-petroleo text-white">
-        <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-6 px-5 py-9 sm:px-10">
-            <Link :href="home()"><img src="/images/brand/realizze.svg" alt="Realizze" class="w-28" /></Link>
-            <nav aria-label="Rodapé" class="flex flex-wrap gap-5 text-sm">
-                <Link :href="recursos()" class="hover:underline">Recursos</Link>
-                <Link :href="blog()" class="hover:underline">Blog</Link>
-                <Link :href="termos()" class="hover:underline">Termos de uso</Link>
-            </nav>
-        </div>
-    </footer>
+    <SiteFooter />
 </template>
