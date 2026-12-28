@@ -22,9 +22,19 @@
 
 O **Realizze** é um projeto de gestão financeira pessoal. A proposta é reunir receitas e despesas para responder a duas perguntas do dia a dia. Quanto ainda posso gastar este mês? Quanto falta para alcançar minha meta?
 
-**Em desenvolvimento.** A versão atual permite entrar com e-mail e senha, manter a sessão e acessar uma área protegida. A página inicial e o painel ainda são telas provisórias.
+**Em desenvolvimento.** A página inicial apresenta os recursos do Realizze. Após o login, o painel reúne o saldo das contas, as despesas, as faturas e as metas do mês.
 
 > **Uso de IA** — Desenvolvo o código do projeto sem IA. Usei IA para criar as imagens e editar este README.
+
+## Conheça o Realizze
+
+### Landing page
+
+![Página inicial do Realizze com a apresentação do produto e a prévia dos recursos no celular](./docs/screenshots/landing-page.png)
+
+### Aplicativo web
+
+![Visão geral do painel antes do primeiro lançamento, com saldo, fluxo do mês, contas, faturas e metas](./docs/screenshots/app.png)
 
 ## Primeiro acesso
 
@@ -32,7 +42,7 @@ Depois de [iniciar o projeto](#execução-local) com o banco de demonstração, 
 
 1. Abra [a área privada](http://localhost:8000/app). O Realizze deve levar você à tela de login.
 2. Use o e-mail `test@example.com` e a senha `myeggs` definidos no [DatabaseSeeder](database/seeders/DatabaseSeeder.php).
-3. Após o login, confira se o navegador voltou para `/app`. A tela provisória exibe **Vue funcionando!**
+3. Após o login, confira se o navegador voltou para `/app` e exibiu a **Visão geral** do painel.
 4. Com a sessão ativa, abra [a página de login](http://localhost:8000/auth/entrar). Você deve voltar à área privada.
 
 > [!NOTE]
@@ -109,8 +119,8 @@ O Laravel controla as rotas e a sessão. O Inertia conecta cada rota à página 
 | [Configuração da aplicação](bootstrap/app.php) | Redirecionamentos de visitantes e usuários autenticados |
 | [Entrada do frontend](resources/js/app.ts) | Inicialização do Vue, Inertia e notificações |
 | [Login](resources/js/pages/Auth/entrar.vue) | Formulário, opção de lembrar a sessão e erros |
-| [Página inicial](resources/js/pages/Landing/home.vue) | Apresentação pública |
-| [Área privada](resources/js/pages/App/app.vue) | Base do painel financeiro |
+| [Página inicial](resources/js/pages/Web/Home.vue) | Apresentação pública |
+| [Área privada](resources/js/pages/App/App.vue) | Painel financeiro |
 
 ## Próximas etapas
 
