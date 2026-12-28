@@ -5,8 +5,10 @@ import HomeHero from '@/components/web/HomeHero.vue';
 import FeatureShowcase from '@/components/web/FeatureShowcase.vue';
 import ManualEntries from '@/components/web/ManualEntries.vue';
 import BlogShowcase from '@/components/web/BlogShowcase.vue';
+import HomeFaq from '@/components/web/HomeFaq.vue';
 import HomeCta from '@/components/web/HomeCta.vue';
 import HomeTestimonials from '@/components/web/HomeTestimonials.vue';
+import HomeBenefits from '@/components/web/HomeBenefits.vue';
 import SiteFooter from '@/components/web/SiteFooter.vue';
 import type { Article } from '@/pages/Blog/article';
 
@@ -22,9 +24,11 @@ defineProps<{ articles: Article[] }>();
         <HomeHero />
         <FeatureShowcase />
         <ManualEntries />
-        <BlogShowcase v-if="articles.length" :articles="articles" />
-        <HomeCta />
         <HomeTestimonials />
+        <HomeBenefits />
+        <BlogShowcase v-if="articles.length" :articles="articles" />
+        <HomeFaq />
+        <HomeCta />
     </main>
     <SiteFooter />
 </template>
