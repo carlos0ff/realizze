@@ -14,5 +14,6 @@ Route::name('web.')->controller(WebController::class)->group(function () {
     Route::get('/planos', 'plans')->name('planos');
     Route::get('/quem-somos', 'about')->name('quem-somos');
     Route::get('/termos', 'terms')->name('termos');
+    Route::get('/privacidade', 'privacy')->name('privacidade');
 });
 

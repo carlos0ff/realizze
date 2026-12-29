@@ -54,6 +54,15 @@ class WebController extends Controller
      */
     public function terms()
     {
-         return Inertia::render('Web/Termos');
+        return Inertia::render('Web/Termos');
+    }
+
+    public function privacy()
+    {
+        return Inertia::render('Web/Privacidade', [
+            'sessionName' => config('session.cookie'),
+            'sessionMinutes' => config('session.lifetime'),
+            'expireOnClose' => config('session.expire_on_close'),
+        ]);
     }
 }
