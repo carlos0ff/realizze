@@ -95,7 +95,7 @@ onUnmounted(() => {
         <div class="site-wrap py-14 lg:py-20">
             <div class="mb-9 flex flex-wrap items-center justify-between gap-5">
                 <div class="max-w-xl">
-                    <h2 id="blog-heading" class="text-3xl font-bold tracking-tight text-[#014C3C] sm:text-[34px]">
+                    <h2 id="blog-heading" class="text-3xl font-bold tracking-tight text-[#101a41] sm:text-[34px]">
                         <Link :href="index()">Aprenda sobre finanças</Link>
                     </h2>
                     <p class="mt-4 text-base leading-relaxed text-slate-600">
@@ -106,8 +106,8 @@ onUnmounted(() => {
                     <button v-for="direction in [-1, 1]" :key="direction" type="button" aria-controls="blog-articles"
                         :aria-label="direction === 1 ? 'Próximo artigo' : 'Artigo anterior'"
                         @click="move(direction)"
-                        :class="direction === 1 ? 'bg-[#014C3C] text-white hover:bg-[#014C3C]/90' : 'bg-white text-[#014C3C] hover:bg-menta'"
-                        class="grid size-12 cursor-pointer place-items-center rounded-full border border-[#014C3C] transition-colors">
+                        :class="direction === 1 ? 'bg-[#101a41] text-white hover:bg-[#101a41]/90' : 'bg-white text-[#101a41] hover:bg-menta'"
+                        class="grid size-12 cursor-pointer place-items-center rounded-full border border-[#101a41] transition-colors">
                         <component :is="direction === 1 ? ArrowRight : ArrowLeft" aria-hidden="true" class="size-5" />
                     </button>
                 </div>

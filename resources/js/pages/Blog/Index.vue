@@ -44,7 +44,7 @@ const subject = computed(() => props.categories.find(c => c.slug === props.categ
                         v-for="(post, i) in latest"
                         :key="post.slug"
                         :href="show(post.slug)"
-                        class="group relative isolate flex min-h-56 items-end overflow-hidden rounded-xl bg-[#15342e] text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-petroleo"
+                        class="group relative isolate flex min-h-56 items-end overflow-hidden rounded-xl bg-[#101a41] text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-petroleo"
                         :class="{
                             'min-h-80 sm:col-span-2 sm:min-h-96': i === 0,
                             'lg:row-span-2': i === 0 && latest.length >= 4,

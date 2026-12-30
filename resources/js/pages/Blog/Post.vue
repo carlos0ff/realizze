@@ -50,7 +50,7 @@ function emailArticle()
                 <Link
                     v-if="post.category"
                     :href="index({ query: { category: post.category.slug } })"
-                    class="mt-7 inline-block rounded-full bg-[#2d5042] px-3 py-1 text-xs font-semibold text-white">
+                    class="mt-7 inline-block rounded-full bg-[#101a41] px-3 py-1 text-xs font-semibold text-white">
                     {{ post.category.title }}
                 </Link>
 

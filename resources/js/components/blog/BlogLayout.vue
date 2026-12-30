@@ -25,8 +25,8 @@ async function toggleSearch() {
 </script>
 
 <template>
-    <div class="flex min-h-screen flex-col bg-[#fefdf9] text-[#15202e]">
-        <header class="relative z-10 bg-[#fefdf9] border-b border-black/10 shadow-xs" @keydown.esc="searching && toggleSearch()">
+    <div class="flex min-h-screen flex-col bg-[#ffffff] text-[#101631]">
+        <header class="relative z-10 bg-[#ffffff] border-b border-black/10 shadow-xs" @keydown.esc="searching && toggleSearch()">
             <div class="mx-auto flex max-w-315 flex-wrap items-center justify-between gap-3 px-4 py-4 text-sm font-medium sm:px-10 md:min-h-21">
                 <Link :href="index()" class="flex items-end gap-2 text-xs">
                     <img
@@ -34,7 +34,7 @@ async function toggleSearch() {
                         alt="Realizze"
                         class="w-24 lg:w-40"
                     />
-                    <span class="rounded-md bg-[#2D5042] px-2 py-1 text-xs font-medium text-white">
+                    <span class="rounded-md bg-[#101a41] px-2 py-1 text-xs font-medium text-white">
                         blog
                     </span>
                 </Link>
@@ -68,7 +68,7 @@ async function toggleSearch() {
                     </button>
                     <Link
                         :href="home()"
-                        class="rounded-md bg-[#008344] px-3 py-3 text-xs text-white hover:bg-petroleo sm:px-5 sm:text-base">
+                        class="rounded-md bg-[#2549ed] px-3 py-3 text-xs text-white hover:bg-petroleo sm:px-5 sm:text-base">
                         Conheça o Realizze
                     </Link>
                 </div>
@@ -137,7 +137,7 @@ async function toggleSearch() {
     left: 0;
     width: 40%;
     height: 2px;
-    background: #2D5042;
+    background: #101a41;
     transform-origin: left;
     transform: scaleX(0);
     transition: transform 150ms cubic-bezier(0.4, 0, 0.2, 1);

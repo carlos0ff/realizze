@@ -27,7 +27,7 @@ const initials = computed(() => person.value.name.trim().split(/\s+/).slice(0, 2
         />
         <span
             v-else aria-hidden="true"
-            class="grid size-10 shrink-0 place-items-center rounded-full bg-emerald-100 text-emerald-950">
+            class="grid size-10 shrink-0 place-items-center rounded-full bg-brand-100 text-brand-950">
             {{ initials }}
         </span>
 
