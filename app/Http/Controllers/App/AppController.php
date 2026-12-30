@@ -15,7 +15,7 @@ class AppController extends Controller
 {
     private function scope(Request $request): array
     {
-        return ['user_id' => $request->user()->id, 'demo' => $request->boolean('demo')];
+        return ['user_id' => $request->user()->id, 'demo' => $request->boolean('demo', $request->isMethod('GET'))];
     }
 
     private function entries(Request $request)
@@ -29,9 +29,13 @@ class AppController extends Controller
         $request->validate(['period' => 'sometimes|date_format:Y-m', 'search' => 'nullable|string|max:100']);
         $scope = $this->scope($request);
         $user = $request->user();
-        $start = now()->parse($request->input('period', today()->format('Y-m')).'-01');
-        $range = [$start->toDateString(), $start->copy()->endOfMonth()->toDateString()];
         $entries = $this->entries($request);
+        $period = $request->input('period');
+        if ($scope['demo'] && ! $period) {
+            $period = (clone $entries)->where('status', 'paid')->latest('due_at')->first()?->due_at->format('Y-m');
+        }
+        $start = now()->parse(($period ?? today()->format('Y-m')).'-01');
+        $range = [$start->toDateString(), $start->copy()->endOfMonth()->toDateString()];
         $paid = (clone $entries)->where('status', 'paid')->where('due_at', '<=', $range[1]);
         $monthly = (clone $paid)->whereBetween('due_at', $range);
         $totals = (clone $monthly)->selectRaw('type, sum(amount) as total')->groupBy('type')->pluck('total', 'type');
@@ -185,11 +189,11 @@ class AppController extends Controller
             }
         });
 
-        if (in_array($action, ['dismiss', 'layout'], true)) {
+        if (in_array($action, ['demo', 'dismiss', 'layout'], true)) {
             return back();
         }
 
-        return to_route('app.home', array_filter(['demo' => $scope['demo'] ? 1 : null, 'period' => $request->input('period')]));
+        return to_route('app.home', ['demo' => (int) $scope['demo'], 'period' => $request->input('period')]);
     }
 
     private function examples(Request $request): void
@@ -207,7 +211,7 @@ class AppController extends Controller
             $wallets[] = DB::table('wallets')->insertGetId($scope + ['name' => $name, 'created_at' => now(), 'updated_at' => now()]);
         }
         $categories = Category::where('type', 'expense')->pluck('id', 'name');
-        $salary = Category::where('type', 'income')->firstOrFail();
+        $salary = Category::where('type', 'income')->orderBy('sort_order')->firstOrFail();
         $rows = [
             ['Salário', 5800, null, 0], ['Aluguel', 1600, 'Aluguel', 1], ['Supermercado', 720, 'Alimentação', 3],
             ['Internet', 120, 'Serviços', 5], ['Restaurante', 240, 'Alimentação', 7], ['Farmácia', 180, 'Saúde', 10],

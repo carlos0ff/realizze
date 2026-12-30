@@ -27,19 +27,19 @@ class DashboardTest extends TestCase
             'category_id' => Category::where('type', 'income')->firstOrFail()->id,
             'due_at' => today()->toDateString(),
         ];
-        $this->actingAs($owner)->post('/app/movimentacoes', $entry)->assertRedirect('/app');
+        $this->actingAs($owner)->post('/app/movimentacoes', $entry)->assertRedirect('/app?demo=0');
         $entry['wallet_id'] = $owner->wallets()->sole()->id;
         $entry['type'] = 'expense';
         $this->post('/app/movimentacoes', $entry)->assertSessionHasErrors('category_id');
         $entry['category_id'] = Category::where('type', 'expense')->firstOrFail()->id;
         $entry['amount'] = '10.99';
-        $this->post('/app/movimentacoes', $entry)->assertRedirect('/app');
-        $this->get('/app')->assertInertia(fn (Assert $page) => $page->component('App/App')
+        $this->post('/app/movimentacoes', $entry)->assertRedirect('/app?demo=0');
+        $this->get('/app?demo=0')->assertInertia(fn (Assert $page) => $page->component('App/App')
             ->has('activities.data', 2)->has('month', 2)
             ->where('totals.income', fn ($v) => (float) $v === 150.2)
             ->where('totals.expense', fn ($v) => (float) $v === 10.99));
         $this->actingAs($other)->post('/app/movimentacoes', $entry)->assertSessionHasErrors('wallet_id');
-        $this->get('/app')->assertInertia(fn (Assert $page) => $page->has('activities.data', 0)->has('month', 0));
+        $this->get('/app?demo=0')->assertInertia(fn (Assert $page) => $page->has('activities.data', 0)->has('month', 0));
     }
 
     public function test_transfers_goals_limits_and_profile(): void
@@ -62,7 +62,7 @@ class DashboardTest extends TestCase
         $post('deposit', ['id' => $id, 'amount' => '50'])->assertSessionHasNoErrors();
         $post('limit', ['category_id' => Category::where('type', 'expense')->firstOrFail()->id, 'amount' => '120'])->assertSessionHasNoErrors();
         $post('profile', ['name' => 'Carlos'])->assertSessionHasNoErrors();
-        $this->get('/app')->assertInertia(fn (Assert $p) => $p->where('name', 'Carlos')->has('transfers', 1)
+        $this->get('/app?demo=0')->assertInertia(fn (Assert $p) => $p->where('name', 'Carlos')->has('transfers', 1)
             ->has('limits', 1)->where('goals.0.saved', fn ($v) => (float) $v === 50.0)
             ->where("balances.$a", -12.34)->where("balances.$b", 12.34)->has('activities.data', 0));
     }
@@ -79,7 +79,7 @@ class DashboardTest extends TestCase
         $user = User::factory()->create();
         $this->actingAs($user)->post('/app/movimentacoes', ['action' => 'plan', 'preferred_plan' => $yearly])->assertRedirect();
         $this->post('/app/movimentacoes', ['action' => 'plan', 'preferred_plan' => $inactive])->assertSessionHasErrors('preferred_plan');
-        $this->get('/app?compare='.$yearly)->assertInertia(fn (Assert $p) => $p->has('plans', 2)
+        $this->get('/app?demo=0&compare='.$yearly)->assertInertia(fn (Assert $p) => $p->has('plans', 2)
             ->where('preferences.preferred_plan', $yearly)->where('comparePlan', $yearly));
         $this->assertDatabaseMissing('subscriptions', ['user_id' => $user->id]);
     }
@@ -91,10 +91,11 @@ class DashboardTest extends TestCase
         $this->seed(FinanceSeeder::class);
         $this->actingAs(User::factory()->create());
         $post = fn ($action, $fields = []) => $this->post('/app/movimentacoes', ['demo' => true, 'action' => $action] + $fields);
+        $this->get('/app')->assertInertia(fn (Assert $p) => $p->where('demo', true)->has('wallets', 0));
+        $post('demo')->assertRedirect('/app');
         $post('demo')->assertRedirect();
-        $post('demo')->assertRedirect();
-        $this->get('/app')->assertInertia(fn (Assert $p) => $p->has('wallets', 0)->has('activities.data', 0)->has('goals', 0));
-        $url = '/app?demo=1';
+        $this->get('/app?demo=0')->assertInertia(fn (Assert $p) => $p->has('wallets', 0)->has('activities.data', 0)->has('goals', 0));
+        $url = '/app';
         $layout = ['cards' => ['goals', 'bills'], 'chart' => true, 'recent' => false, 'compact' => true];
         $post('layout', $layout)->assertRedirect();
         $post('layout', ['cards' => ['bills', 'bills']] + $layout)->assertSessionHasErrors('cards.1');
@@ -102,7 +103,7 @@ class DashboardTest extends TestCase
             ->where('preferences.layout.cards.0', 'goals')
             ->where('preferences.layout.recent', false)
             ->where('preferences.layout.compact', true));
-        $this->get('/app')->assertInertia(fn (Assert $p) => $p->where('preferences', null));
+        $this->get('/app?demo=0')->assertInertia(fn (Assert $p) => $p->where('preferences', null));
         $this->get($url)->assertInertia(fn (Assert $p) => $p->has('wallets', 2)->has('activities.data', 8)->has('cards', 2)->has('goals', 1)->has('bills', 3)
             ->where('balances', fn ($v) => collect($v)->sum() == 2600));
         $id = auth()->user()->invoices()->where('description', 'Energia elétrica')->sole()->id;
