@@ -6,6 +6,8 @@ import SiteHeader from '@/components/web/SiteHeader.vue'
 import SiteFooter from '@/components/web/SiteFooter.vue'
 import ResourcesScene from '@/components/web/ResourcesScene.vue'
 import FeatureShowcase from '@/components/web/FeatureShowcase.vue'
+import ResourcesFaq from '@/components/web/ResourcesFaq.vue'
+import HomeCta from '@/components/web/HomeCta.vue'
 
 const features = [
     { icon: 'accounts', title: 'Controle de contas', text: 'Veja o saldo da conta corrente, da poupança e da carteira em um só lugar.' },
@@ -36,7 +38,7 @@ const features = [
                     <p class="mt-5 max-w-lg text-base leading-relaxed text-brand-100 max-md:mx-auto lg:text-lg">
                         Registre seus gastos, acompanhe as faturas e veja quanto sobra para os seus planos.
                     </p>
-                    <Link :href="register()" class="mt-7 inline-flex items-center gap-3 rounded-xl bg-dourado px-6 py-4 font-semibold text-petroleo transition-colors hover:bg-gold-400">
+                    <Link :href="register()" class="mt-7 inline-flex items-center gap-3 rounded-xl bg-primary px-6 py-4 font-semibold text-white transition-colors hover:bg-primary-hover">
                         Testar grátis por 7 dias <ArrowRight class="size-5" />
                     </Link>
                 </div>
@@ -79,16 +81,26 @@ const features = [
                     <img class="fixed-menu" src="/images/features/monthly-plan.png" alt="" width="375" height="812" />
                 </div>
             </div>
+            <div class="mt-10 grid gap-9 text-left md:grid-cols-3 lg:mt-14">
+                <article v-for="feature in features.slice(0, 3)" :key="feature.icon" class="reveal group">
+                    <img :src="`/images/resources/${feature.icon}.svg`" alt="" width="48" height="48"
+                        class="motion-safe:transition-transform motion-safe:group-hover:-translate-y-1" />
+                    <h3 class="mt-4 text-xl font-semibold text-petroleo">{{ feature.title }}</h3>
+                    <p class="mt-3 leading-relaxed text-slate-600">{{ feature.text }}</p>
+                </article>
+            </div>
         </section>
         <FeatureShowcase />
+        <ResourcesFaq />
+        <HomeCta />
     </main>
     <SiteFooter />
 </template>
 
 <style scoped>
 .preview {
-    background-image: radial-gradient(ellipse at 15% 110%, #00a075, transparent 65%),
-        radial-gradient(circle at 100% 0, #014c3c 22%, transparent 22.1%);
+    background-image: radial-gradient(ellipse at 15% 110%, #294fff, transparent 65%),
+        radial-gradient(circle at 100% 0, #101a41 22%, transparent 22.1%);
 }
 .device {
     container-type: size;
@@ -96,7 +108,7 @@ const features = [
     border-color: var(--color-brand-950);
     border-bottom: 0;
     background: #f1f3f6;
-    box-shadow: 0 12px 36px #002f2670;
+    box-shadow: 0 12px 36px #080f2b70;
 }
 .device img { display: block; width: 100%; }
 /* Keep the navigation and month header stationary over the scrolling content. */
