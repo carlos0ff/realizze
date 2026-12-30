@@ -1,4 +1,6 @@
 import {
+    Bike, BookOpen, Car, Coffee, Dumbbell, Fuel, Gift, Laptop, PawPrint, Pizza,
+    Scissors, Shirt, Smartphone, Stethoscope, TrainFront, Trees,
     Banknote, BriefcaseBusiness, Bus, Clapperboard, Droplets, GraduationCap, HandCoins,
     HeartPulse, House, Landmark, Pill, Plane, ReceiptText, ShoppingBag, ShoppingCart,
     TrendingUp, Tv, Utensils, Wifi, Wrench, Zap,
@@ -25,6 +27,23 @@ const categories = new Map([
 
 // Uma mesma categoria pode reunir lançamentos bem diferentes, como internet e energia.
 const details = [
+    [/\bsalario\b/, BriefcaseBusiness],
+    [/\b(freelance|freela|consultoria)\b/, Laptop],
+    [/\b(cafe|cafeteria|padaria)\b/, Coffee],
+    [/\b(pizza|pizzaria|delivery|ifood)\b/, Pizza],
+    [/\b(gasolina|combustivel|etanol|diesel)\b/, Fuel],
+    [/\b(uber|taxi|estacionamento|carro)\b/, Car],
+    [/\b(metro|trem)\b/, TrainFront],
+    [/\b(bike|bicicleta)\b/, Bike],
+    [/\b(celular|telefonia|telefone)\b/, Smartphone],
+    [/\b(academia|pilates)\b/, Dumbbell],
+    [/\b(medico|dentista|hospital|consulta)\b/, Stethoscope],
+    [/\b(pet|petshop|veterinario|racao)\b/, PawPrint],
+    [/\b(livro|livros|livraria)\b/, BookOpen],
+    [/\b(roupa|roupas|vestuario)\b/, Shirt],
+    [/\b(barbearia|cabeleireiro|salao)\b/, Scissors],
+    [/\b(presente|presentes)\b/, Gift],
+    [/\b(parque|passeio)\b/, Trees],
     [/\b(supermercado|mercado|mercearia|hortifruti)\b/, ShoppingCart],
     [/\b(energia|eletricidade|luz)\b/, Zap],
     [/\b(internet|wi-fi|wifi)\b/, Wifi],

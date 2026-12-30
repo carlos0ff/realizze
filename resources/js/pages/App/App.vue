@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import { computed, ref } from "vue";
+import { computed, onMounted, ref } from "vue";
 
 import { Head, Link, router, useForm } from "@inertiajs/vue3";
 import {
-    Eye, EyeOff, ArrowUpRight, ArrowDownLeft, CirclePlus,
+    Eye, EyeOff, ArrowUpRight, ArrowDownLeft, CirclePlus, Search, TextAlignStart, CircleCheck,
     Menu, PanelLeftClose, PanelLeftOpen, SlidersHorizontal, ArrowUp, ArrowDown, ChevronLeft, ChevronRight,
     ArrowLeftRight,
     ArrowRight,
@@ -84,6 +84,16 @@ const props = defineProps<{
     preferences: { layout?: DashboardLayout | null; hidden: boolean; alerts: boolean; preferred_plan: number | null } | null;
     alerts: { id: number; title: string; date: string; period: string; unread: boolean; due: string; issued: string; category: string; card: string | null }[];
 }>();
+
+const preparingDemo = ref(props.demo && !props.wallets.length);
+onMounted(() => {
+    if (!preparingDemo.value) return;
+    router.post(store.url(), { action: "demo", demo: true }, {
+        replace: true,
+        preserveScroll: true,
+        onFinish: () => { preparingDemo.value = false; },
+    });
+});
 
 const tabs = [
     { label: "Visão geral", icon: LayoutDashboard },
@@ -175,7 +185,6 @@ function run(action: string, fields: Record<string, string | number | boolean | 
                 deposit.value = {};
                 search.value = "";
                 day.value = "";
-                if (action === "demo") tab.value = 0;
             },
         });
 }
@@ -349,12 +358,12 @@ const kinds = ["income", "expense"] as const;
             </template>
             <div class="mt-auto pt-7">
                 <button aria-label="Comparar planos" class="rail-item bg-white/10" @click="planDialog?.showModal()">
-                    <Landmark class="size-5 shrink-0 text-amber-300"/>
+                    <Landmark class="size-5 shrink-0 text-brand-300"/>
                     <span class="rail-label">Comparar planos</span>
                 </button>
             </div>
         </nav>
-        <header class="border-b border-[#e2e9e6] bg-white">
+        <header class="border-b border-[#dbe3f4] bg-white">
             <div class="mx-auto flex min-h-18 max-w-[1380px] flex-wrap items-center gap-2 px-4 py-3 sm:gap-4 lg:px-9">
                                 <button class="lg:hidden" aria-label="Abrir menu" :aria-expanded="mobileOpen" @click="mobileOpen = true"><Menu /></button>
                 <Link :href="home()" class="sm:hidden"><img src="/images/brand/realizze-green.svg" class="w-20" alt="Realizze"/></Link>
@@ -424,7 +433,7 @@ const kinds = ["income", "expense"] as const;
 
                 <div class="relative" @click.stop>
                     <button aria-label="Menu do perfil" class="flex items-center gap-2" :aria-expanded="menu === 'profile'" @click="menu = menu === 'profile' ? '' : 'profile'">
-                        <span class="grid size-9 place-items-center rounded-full bg-[#d6f4df] font-bold text-petroleo">{{ name.slice(0,1).toUpperCase() }}</span>
+                        <span class="grid size-9 place-items-center rounded-full bg-[#e6edff] font-bold text-petroleo">{{ name.slice(0,1).toUpperCase() }}</span>
                         <span class="hidden max-w-32 truncate sm:block"> {{ name.split(" ")[0] }} </span>
                         <ChevronDown class="hidden sm:block size-4" />
                     </button>
@@ -446,11 +455,13 @@ const kinds = ["income", "expense"] as const;
         </header>
 
         <div class="mx-auto max-w-[1380px] px-4 pt-6 pb-16 lg:px-9 lg:pt-8">
-            <main class="min-w-0">
+            <p v-if="preparingDemo" role="status" class="py-12 text-center text-petroleo">Preparando sua demonstração…</p>
+            <main v-else class="min-w-0">
                 <div class="mb-4 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
                     <span class="flex items-center gap-2"><span class="size-2 rounded-full" :class="demo ? 'bg-amber-400' : 'bg-emerald-500'"></span>{{ demo ? 'Demonstração · Dados fictícios' : 'Finanças pessoais' }}</span>
-                    <Link v-if="demo" :href="home()" class="font-semibold text-petroleo hover:underline">Voltar aos meus dados</Link>
-                    <button v-else class="font-semibold text-petroleo hover:underline" @click="run('demo', {demo:true,period:today.slice(0,7)})">Explorar demonstração</button>
+                    <Link v-if="demo" :href="home({ query: { demo: 0 } })" class="font-semibold text-petroleo hover:underline">
+                        Acessar meus dados
+                    </Link>
                 </div>
 
                 <p v-for="e in actionForm.errors" :key="e" role="alert" class="mb-3 text-red-700">{{ e }}</p>
@@ -462,7 +473,7 @@ const kinds = ["income", "expense"] as const;
                         <button v-if="tab === 0" class="tool" aria-label="Personalizar painel" title="Personalizar painel" @click="customize">
                             <SlidersHorizontal class="size-4"/><span class="hidden sm:inline">Personalizar</span>
                         </button>
-                        <button class="tool" @click="openEntry('income')"><CirclePlus class="size-4 text-emerald-700"/>Receita</button>
+                        <button class="tool" @click="openEntry('income')"><CirclePlus class="size-4 text-brand-700"/>Receita</button>
                         <button class="tool solid" @click="openEntry('expense')"><Plus class="size-4"/>Despesa</button>
                     </div>
                     <button v-if="tab === 5" class="tool solid" @click="openEntry('expense')"><Plus class="size-4"/>Nova conta</button>
@@ -472,7 +483,7 @@ const kinds = ["income", "expense"] as const;
                     <div class="mb-5 grid gap-5" :class="{'xl:grid-cols-2':tab === 2 || layout.chart}">
                         <section class="balance">
                             <svg aria-hidden="true" class="pointer-events-none absolute inset-0 size-full" viewBox="0 0 500 260" preserveAspectRatio="none">
-                                <path v-for="n in 22" :key="n" :transform="'translate('+n*5+' '+n*4+')'" d="M165 302 C 208 60 366 226 403 -30" fill="none" stroke="#bcf6be" stroke-opacity=".19" />
+                                <path v-for="n in 22" :key="n" :transform="'translate('+n*5+' '+n*4+')'" d="M165 302 C 208 60 366 226 403 -30" fill="none" stroke="#abc3ff" stroke-opacity=".19" />
                             </svg>
                             <button class="relative flex items-center gap-2 self-start font-medium text-white/90" @click="selectTab(2)">
                                 <Wallet class="size-5"/>Saldo geral<ArrowUpRight class="size-4"/>
@@ -523,22 +534,22 @@ const kinds = ["income", "expense"] as const;
                     </div>
                                         <div v-if="tab === 0 && layout.cards.length" class="mb-5 grid gap-5 md:grid-cols-2">
                         <button v-for="block in ordered(layout.cards)" :key="block.key" @click="selectTab(block.tab)"
-                            class="surface group flex min-w-0 flex-col text-left transition hover:border-green-400 hover:shadow-sm"
+                            class="surface group flex min-w-0 flex-col text-left transition hover:border-brand-400 hover:shadow-sm"
                             :class="layout.compact ? 'p-3' : 'p-5'">
                             <span class="mb-3 flex w-full items-center gap-3 text-base font-bold">
-                                <span class="rounded-xl bg-[#e5f7ef] p-2 text-petroleo"><component :is="tabs[block.tab].icon" class="size-5"/></span>
-                                {{ block.title }} <ChevronRight class="ml-auto size-5 text-slate-400 group-hover:text-emerald-700"/>
+                                <span class="rounded-xl bg-[#e6edff] p-2 text-petroleo"><component :is="tabs[block.tab].icon" class="size-5"/></span>
+                                {{ block.title }} <ChevronRight class="ml-auto size-5 text-slate-400 group-hover:text-brand-700"/>
                             </span>
                             <span v-for="(row, i) in block.rows" :key="i" class="w-full border-t border-gray-100" :class="layout.compact ? 'py-1' : 'py-3'">
                                 <span class="flex items-center justify-between gap-2">
                                     <span v-if="block.key === 'bills'" class="rounded-md bg-amber-50 px-2 py-1 text-xs font-semibold text-amber-900">{{ shortDate(bills[i].due_at) }}</span>
-                                    <span v-else-if="block.key === 'cards'" class="h-4 w-6 rounded bg-gradient-to-tr from-[#104d43] to-[#51b38c]"></span>
-                                    <span v-else class="size-2 rounded-full" :style="{background:['#189777','#ffad76','#8191df'][i]}"></span>
+                                    <span v-else-if="block.key === 'cards'" class="h-4 w-6 rounded bg-gradient-to-tr from-[#152554] to-[#7691ff]"></span>
+                                    <span v-else class="size-2 rounded-full" :style="{background:['#294fff','#ffad76','#8191df'][i]}"></span>
                                     <span class="mr-auto truncate text-slate-600">{{ block.key === 'bills' ? bills[i].description : row.label }}</span>
                                     <strong class="tabular-nums">{{ money(row.value) }}<small v-if="row.target && !hidden" class="font-normal text-slate-500"> / {{ money(row.target) }}</small></strong>
                                 </span>
                                 <span v-if="Number(row.target) > 0 && !hidden" class="mt-2 block h-1.5 overflow-hidden rounded-full bg-gray-100">
-                                    <span class="block h-full rounded-full" :class="block.key === 'limits' && Number(row.value) > Number(row.target) ? 'bg-red-500' : 'bg-emerald-600'" :style="{width: Math.min(100, Number(row.value) / Number(row.target) * 100) + '%'}"></span>
+                                    <span class="block h-full rounded-full" :class="block.key === 'limits' && Number(row.value) > Number(row.target) ? 'bg-red-500' : 'bg-brand-600'" :style="{width: Math.min(100, Number(row.value) / Number(row.target) * 100) + '%'}"></span>
                                 </span>
                             </span>
                             <span v-if="!block.rows.length" class="my-auto py-3 font-semibold text-floresta">{{ block.empty }} →</span>
@@ -555,7 +566,7 @@ const kinds = ["income", "expense"] as const;
 
                 <section v-if="tab === 1 || (tab === 0 && layout.recent)" class="@container rounded-2xl border border-gray-200 bg-white px-3" :class="{ 'mt-6': tab === 1 }" aria-label="Atividades financeiras">
                     <form v-if="tab === 1" class="flex gap-2 p-4" @submit.prevent="visit(period, 1, search)">
-                        <input v-model="search" aria-label="Buscar descrição" placeholder="Buscar descrição" /><button class="primary">Buscar</button>
+                        <input v-model="search" aria-label="Buscar descrição" placeholder="Buscar descrição" /><button class="primary"><Search class="mr-2 inline size-4" aria-hidden="true"/>Buscar</button>
                     </form>
                     <ul class="text-[#303145]">
                         <li v-for="row in activities.data.slice(0, tab === 0 ? 6 : 15)" :key="row.id"
@@ -646,8 +657,8 @@ const kinds = ["income", "expense"] as const;
                                 <button v-for="d in calendar.days" :key="d" :style="d === 1 ? {gridColumnStart: calendar.offset+1} : {}"
                                     :aria-pressed="day === isoDay(d)" :aria-current="today === isoDay(d) ? 'date' : undefined"
                                     :aria-label="shortDate(isoDay(d)) + (billDays.has(isoDay(d)) ? ', com pendências' : '')"
-                                    class="relative h-12 rounded-xl pb-1 transition hover:ring-1 hover:ring-emerald-600"
-                                    :class="[day === isoDay(d) ? 'bg-petroleo text-white' : billDays.has(isoDay(d)) ? 'bg-menta font-bold' : '', today === isoDay(d) ? 'ring-1 ring-emerald-600' : '']"
+                                    class="relative h-12 rounded-xl pb-1 transition hover:ring-1 hover:ring-brand-600"
+                                    :class="[day === isoDay(d) ? 'bg-petroleo text-white' : billDays.has(isoDay(d)) ? 'bg-menta font-bold' : '', today === isoDay(d) ? 'ring-1 ring-brand-600' : '']"
                                     @click="day = day === isoDay(d) ? '' : isoDay(d)">
                                     {{ d }}
                                     <span v-if="billDays.has(isoDay(d))" class="absolute bottom-1.5 left-1/2 size-1.5 -translate-x-1/2 rounded-full" :class="isoDay(d) < today ? 'bg-rose-500' : 'bg-emerald-500'"></span>
@@ -665,7 +676,7 @@ const kinds = ["income", "expense"] as const;
                             </div>
                             <article v-for="r in selectedBills" :key="r.id" class="mt-5 border-t border-gray-100 pt-5">
                                 <div class="flex items-center gap-3">
-                                    <div class="grid size-12 shrink-0 place-content-center rounded-xl bg-[#f1f6f4] text-center">
+                                    <div class="grid size-12 shrink-0 place-content-center rounded-xl bg-[#eff3ff] text-center">
                                         <strong class="text-lg leading-tight">{{ r.due_at.slice(-2) }}</strong>
                                         <span class="text-[10px] font-bold uppercase">{{ months[Number(r.due_at.slice(5,7))-1] }}</span>
                                     </div>
@@ -679,13 +690,13 @@ const kinds = ["income", "expense"] as const;
                                     <span class="mr-auto rounded-lg px-2 py-1 text-xs font-semibold" :class="r.due_at < today ? 'bg-rose-50 text-rose-700' : 'bg-menta text-petroleo'">
                                         {{ r.due_at === today ? 'Vence hoje' : (r.due_at < today ? 'Venceu em ' : 'Vence em ') + shortDate(r.due_at) }}
                                     </span>
-                                    <button class="flex items-center gap-1 rounded-lg bg-menta px-2 py-2 text-xs font-bold text-petroleo hover:bg-green-100" @click="run('pay',{id:r.id})"><Check class="size-4"/>Marcar como paga</button>
+                                    <button class="flex items-center gap-1 rounded-lg bg-menta px-2 py-2 text-xs font-bold text-petroleo hover:bg-brand-100" @click="run('pay',{id:r.id})"><Check class="size-4"/>Marcar como paga</button>
                                     <button :aria-label="'Editar ' + r.description" class="p-1.5" @click="openEntry('expense',r)"><Pencil class="size-4"/></button>
                                     <button :aria-label="'Excluir ' + r.description" class="p-1.5 text-red-700" @click="run('delete',{id:r.id})"><Trash2 class="size-4"/></button>
                                 </div>
                             </article>
                             <div v-if="!selectedBills.length" class="py-10 text-center">
-                                <CalendarDays class="mx-auto mb-4 text-emerald-700"/>
+                                <CalendarDays class="mx-auto mb-4 text-brand-700"/>
                                 <p>Nenhuma conta pendente {{ day ? 'neste dia' : 'neste mês' }}.</p>
                                 <button class="mt-3 font-bold text-petroleo hover:underline" @click="openEntry('expense')">Adicionar conta</button>
                             </div>
@@ -694,7 +705,7 @@ const kinds = ["income", "expense"] as const;
                 </section>
                 <section v-else-if="tab === 3" class="panel">
                     <div class="flex flex-wrap items-center justify-between gap-3">
-                        <button class="text-green-800" @click="visit(period.slice(0, 4) + '-06')">Ver junho de {{ period.slice(0, 4) }}</button>
+                        <button class="text-brand-700" @click="visit(period.slice(0, 4) + '-06')">Ver junho de {{ period.slice(0, 4) }}</button>
                         <button class="primary" @click="openEntry('expense')">+ Compra no cartão</button>
                     </div>
                     <template v-for="group in groups" :key="group.label ?? ''">
@@ -708,7 +719,7 @@ const kinds = ["income", "expense"] as const;
                             </div>
                             <strong>{{ money(r.amount) }}</strong>
                             <template v-if="r.status === 'unpaid'">
-                                <button class="text-green-800" @click="run('pay', { id: r.id })">Marcar como paga</button>
+                                <button class="text-brand-700" @click="run('pay', { id: r.id })">Marcar como paga</button>
                                 <button aria-label="Editar" @click="openEntry('expense', r)"><Pencil class="size-4" /></button>
                                 <button aria-label="Excluir" @click="run('delete', { id: r.id })"><Trash2 class="size-4" /></button> </template
                             ><span v-else class="text-green-800">Paga</span>
@@ -737,7 +748,7 @@ const kinds = ["income", "expense"] as const;
                         <progress
                             v-if="!hidden && limits[c.id]"
                             class="w-full"
-                            :class="Number(spending[c.id]) > Number(limits[c.id]) ? 'accent-red-500' : 'accent-green-600'"
+                            :class="Number(spending[c.id]) > Number(limits[c.id]) ? 'accent-red-500' : 'accent-brand-700'"
                             :value="Number(spending[c.id] ?? 0)"
                             :max="Number(limits[c.id])"
                         />
@@ -752,7 +763,7 @@ const kinds = ["income", "expense"] as const;
                     <p>Registre quanto já guardou. Esse acompanhamento não movimenta o saldo.</p>
                     <div v-for="g in goals" :key="g.id" class="rounded-lg border border-slate-200 p-4">
                         <h2>{{ g.name }} · {{ money(g.saved) }} de {{ money(g.target) }}</h2>
-                        <progress v-if="!hidden" class="my-3 w-full accent-green-600" :value="Number(g.saved)" :max="Number(g.target)" />
+                        <progress v-if="!hidden" class="my-3 w-full accent-brand-700" :value="Number(g.saved)" :max="Number(g.target)" />
                         <p v-if="Number(g.saved) >= Number(g.target)" class="text-green-800">Meta alcançada!</p>
                         <form v-else @submit.prevent="run('deposit', { id: g.id, amount: deposit[g.id].replace(',', '.') })">
                             <label>Valor guardado (R$)<input required inputmode="decimal" v-model="deposit[g.id]" /></label
@@ -761,7 +772,7 @@ const kinds = ["income", "expense"] as const;
                     </div>
                 </section>
                 <section v-else-if="tab === 7" class="panel">
-                    <button v-if="wallets.length < 2" class="text-left text-green-800" @click="selectTab(2)">
+                    <button v-if="wallets.length < 2" class="text-left text-brand-700" @click="selectTab(2)">
                         Cadastre duas contas para transferir →
                     </button>
                     <form v-else @submit.prevent="run('transfer')">
@@ -790,7 +801,7 @@ const kinds = ["income", "expense"] as const;
                 </section>
                 <section v-else-if="tab === 8" class="panel">
                     <h2>Em atraso ou com vencimento nos próximos 7 dias</h2>
-                    <button v-if="unread" class="text-left text-green-800" @click="run('read')">Marcar todas como lidas</button>
+                    <button v-if="unread" class="text-left text-brand-700" @click="run('read')">Marcar todas como lidas</button>
                     <button
                         v-for="a in alerts"
                         :key="a.id"
@@ -828,7 +839,7 @@ const kinds = ["income", "expense"] as const;
                             {{ preferences?.preferred_plan === selected.id ? "Remover preferência" : "Salvar preferência" }}
                         </button>
                     </PlanTable>
-                    <Link :href="planos()" class="text-green-800 underline">Conhecer planos</Link>
+                    <Link :href="planos()" class="text-brand-700 underline">Conhecer planos</Link>
                 </section>
                 <section v-else-if="tab === 11" class="panel">
                     <h2>Privacidade e avisos</h2>
@@ -887,102 +898,113 @@ const kinds = ["income", "expense"] as const;
                 </Link>
             </PlanTable>
         </dialog>
-        <dialog ref="dialog" aria-labelledby="entry-title" class="m-auto w-[min(92vw,460px)] rounded-xl p-6 text-slate-800 backdrop:bg-slate-950/45">
-            <form class="grid gap-4" @submit.prevent="save">
-                <div class="flex items-center justify-between">
-                    <h2 id="entry-title" class="text-xl font-bold">
-                        {{
-                            form.id ? "Editar lançamento" : form.type === "income" ? "Nova receita" : tab === 3 ? "Compra no cartão" : "Nova despesa"
-                        }}
+        <dialog ref="dialog" aria-labelledby="entry-title" class="entry-dialog m-auto w-[min(94vw,540px)] overflow-hidden p-0 text-brand-950">
+            <form class="flex max-h-[90dvh] flex-col" @submit.prevent="save">
+                <header class="flex items-center gap-3 border-b border-brand-100 px-5 py-4 sm:px-7 sm:py-5">
+                    <span class="grid size-11 place-items-center rounded-2xl"
+                        :class="form.type === 'income' ? 'bg-brand-100 text-brand-800' : 'bg-rose-50 text-rose-700'">
+                        <component :is="form.type === 'income' ? ArrowDownLeft : tab === 3 ? CreditCard : ArrowUpRight" aria-hidden="true" />
+                    </span>
+                    <h2 id="entry-title" class="text-xl font-bold tracking-tight">
+                        {{ form.id ? "Editar lançamento" : form.type === "income" ? "Nova receita" : tab === 3 ? "Compra no cartão" : "Nova despesa" }}
                     </h2>
-                    <button type="button" aria-label="Fechar" @click="dialog?.close()">
+                    <button type="button" aria-label="Fechar" class="ml-auto grid size-10 place-items-center rounded-full text-slate-500 hover:bg-brand-50 hover:text-brand-900" @click="dialog?.close()">
                         <X class="size-5" />
                     </button>
+                </header>
+                <div class="grid grid-cols-1 gap-4 overflow-y-auto overscroll-contain px-5 py-5 sm:grid-cols-2 sm:px-7 sm:py-6">
+                    <label class="entry-value col-span-full rounded-2xl px-5 py-4"
+                        :class="form.type === 'income' ? 'bg-brand-50 text-brand-800' : 'bg-rose-50 text-rose-800'">
+                        {{ form.type === 'income' ? 'Valor da receita' : 'Valor da despesa' }}
+                        <span class="mt-1 flex items-baseline gap-2">
+                            <span class="text-xl font-bold">R$</span>
+                            <input v-model="form.amount" inputmode="decimal" required pattern="[0-9]+([.,][0-9]{1,2})?"
+                                placeholder="0,00" title="Informe o valor sem separador de milhar, por exemplo 1250,50" autofocus />
+                        </span>
+                    </label>
+                    <label class="col-span-full">
+                        <TextAlignStart class="mr-1 inline size-4 text-brand-800" aria-hidden="true" /> Descrição
+                        <input v-model.trim="form.description" required maxlength="255"
+                            :placeholder="form.type === 'income' ? 'Ex. Salário ou trabalho freelance' : 'Ex. Mercado ou aluguel'" />
+                    </label>
+                    <label>
+                        <CalendarDays class="mr-1 inline size-4 text-brand-800" aria-hidden="true" /> {{ form.status === "paid" ? "Data" : "Vencimento" }}
+                        <input v-model="form.due_at" type="date" required :max="form.status === 'paid' ? today : undefined" />
+                    </label>
+                    <label>
+                        <component :is="activityIcon({ category: options.find(c => c.id === form.category_id)?.name ?? '', description: form.description, type: form.type })" class="mr-1 inline size-4 text-brand-800" aria-hidden="true" /> Categoria
+                        <select v-model="form.category_id" required>
+                            <option v-for="category in options" :key="category.id" :value="category.id">{{ category.name }}</option>
+                        </select>
+                    </label>
+                    <label v-if="form.type === 'expense'">
+                        <component :is="form.status === 'paid' ? CircleCheck : Clock" class="mr-1 inline size-4 text-brand-800" aria-hidden="true" /> Situação
+                        <select v-model="form.status">
+                            <option value="paid">Paga</option>
+                            <option value="unpaid">A pagar</option>
+                        </select>
+                    </label>
+                    <label v-if="form.type === 'expense'">
+                        <CreditCard class="mr-1 inline size-4 text-brand-800" aria-hidden="true" /> Apelido do cartão <span v-if="tab !== 3" class="text-xs font-normal text-slate-500">(opcional)</span>
+                        <input v-model.trim="form.card_label" :required="tab === 3" maxlength="50" placeholder="Ex. Cartão virtual" />
+                    </label>
+                    <label v-if="wallets.length" class="col-span-full">
+                        <Wallet class="mr-1 inline size-4 text-brand-800" aria-hidden="true" /> Carteira
+                        <select v-model="form.wallet_id" required>
+                            <option v-for="wallet in wallets" :key="wallet.id" :value="wallet.id">{{ wallet.name }}</option>
+                        </select>
+                    </label>
+                    <p v-else class="col-span-full flex items-center gap-3 rounded-xl bg-slate-50 p-3 text-sm leading-relaxed text-slate-600">
+                        <Wallet aria-hidden="true" class="size-5 shrink-0 text-brand-800" />
+                        <span>Ao salvar, vamos criar sua carteira <strong>Principal</strong>.</span>
+                    </p>
+                    <p v-if="!options.length" class="col-span-full text-rose-700">Nenhuma categoria cadastrada para este tipo.</p>
                 </div>
-
-                <label>
-                    Descrição
-                    <input v-model.trim="form.description" required maxlength="255" autofocus />
-                </label>
-
-                <label>
-                    Valor (R$)
-                    <input v-model="form.amount" inputmode="decimal" required pattern="[0-9]+([.,][0-9]{1,2})?" placeholder="0,00" />
-                </label>
-
-                <label>
-                    {{ form.status === "paid" ? "Data" : "Vencimento"
-                    }}<input v-model="form.due_at" type="date" required :max="form.status === 'paid' ? today : undefined" />
-                </label>
-                <label v-if="form.type === 'expense'"
-                    >Situação<select v-model="form.status">
-                        <option value="paid">Paga</option>
-                        <option value="unpaid">A pagar</option>
-                    </select></label
-                >
-                <label v-if="form.type === 'expense'"
-                    >Apelido do cartão {{ tab === 3 ? "" : "(opcional)"
-                    }}<input v-model.trim="form.card_label" :required="tab === 3" maxlength="50" placeholder="Ex. Cartão virtual" />
-                </label>
-
-                <label>
-                    Categoria
-                    <select v-model="form.category_id" required>
-                        <option v-for="category in options" :key="category.id" :value="category.id">
-                            {{ category.name }}
-                        </option>
-                    </select>
-                </label>
-
-                <label v-if="wallets.length"
-                    >Carteira<select v-model="form.wallet_id" required>
-                        <option v-for="wallet in wallets" :key="wallet.id" :value="wallet.id">
-                            {{ wallet.name }}
-                        </option>
-                    </select>
-                </label>
-
-                <p v-else>O primeiro lançamento criará sua carteira Principal.</p>
-                <p v-if="!options.length" class="text-red-700">Nenhuma categoria cadastrada para este tipo.</p>
-                <p v-for="error in form.errors" :key="error" role="alert" class="text-red-700">{{ error }}</p>
-
-                <button class="rounded bg-green-700 p-3 font-bold text-white disabled:opacity-50" :disabled="form.processing || !options.length">
-                    Salvar lançamento
-                </button>
+                <footer class="border-t border-brand-100 px-5 py-4 sm:px-7 sm:py-5">
+                    <p v-for="(error, field) in form.errors" :key="field" role="alert" class="mb-2 text-sm text-rose-700">{{ error }}</p>
+                    <div class="flex items-center justify-end gap-2 sm:gap-3">
+                        <button type="button" class="rounded-xl px-3 py-3 font-semibold text-slate-600 hover:bg-slate-100 sm:px-5" @click="dialog?.close()">Cancelar</button>
+                        <button type="submit" class="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-brand-800 px-4 py-2 font-bold text-white transition-colors hover:bg-brand-900 disabled:opacity-50 sm:px-6"
+                            :disabled="form.processing || !options.length">
+                            <Check class="hidden size-5 sm:block" aria-hidden="true" />
+                            {{ form.processing ? 'Salvando…' : form.id ? 'Salvar alterações' : form.type === 'income' ? 'Salvar receita' : 'Salvar despesa' }}
+                        </button>
+                    </div>
+                </footer>
             </form>
         </dialog>
     </div>
 </template>
 
 <style scoped>
-.workspace { --rail: 254px; background:#f4f7f6; min-height:100dvh; color:#172f2b; font-size:14px; }
-.rail { position:fixed; inset:0 auto 0 0; z-index:50; width:var(--rail); display:flex; flex-direction:column; overflow-y:auto; padding:0 15px 22px; background:#073c35; color:#d3e7df; scrollbar-width:thin; }
+.workspace { --rail: 254px; background:var(--color-brand-50); min-height:100dvh; color:#101631; font-size:14px; }
+.rail { position:fixed; inset:0 auto 0 0; z-index:50; width:var(--rail); display:flex; flex-direction:column; overflow-y:auto; padding:0 15px 22px; background:var(--color-petroleo); color:#ccdaff; scrollbar-width:thin; }
 .rail-head { display:flex; align-items:center; justify-content:space-between; padding:0 10px; min-height:80px; color:white; }
-.rail-group { font-size:10px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:#9fc7bb; margin:22px 14px 9px; }
+.rail-group { font-size:10px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:#97b5ff; margin:22px 14px 9px; }
 .rail-item { display:flex; align-items:center; gap:13px; min-height:44px; border-radius:11px; padding:0 13px; text-align:left; width:100%; transition:background .18s; }
 .rail-item:hover { background:#ffffff16 }
-.rail { scrollbar-color:#40695f transparent; }
+.rail { scrollbar-color:#476285 transparent; }
 @media(max-height:850px) {
     .rail-head { min-height:62px; }
     .rail-item { min-height:38px; }
     .rail-group { margin:12px 14px 6px; }
 }
-.rail-item[aria-current] { background:#c5f69e; color:#073c35; font-weight:700; }
-.period,.tool { display:flex; align-items:center; border:1px solid #dbe4e0; border-radius:12px; background:white; font-weight:600; }
+.rail-item[aria-current] { background:var(--color-primary); color:white; font-weight:700; }
+.period,.tool { display:flex; align-items:center; border:1px solid #dbe3f4; border-radius:12px; background:white; font-weight:600; }
 .period button { padding:9px; }
 .period input { border:0; width:158px; padding:6px 0; margin:0; font-size:13px; }
 .tool { padding:11px 14px; gap:7px; }
-.tool:hover,.period button:hover { color:#148463; }
-.tool.solid,.workspace .primary { background:#00634f; color:white; border-color:transparent; border-radius:12px; }
-.tool.solid:hover,.workspace .primary:hover { background:#073c35; }
-.surface,.workspace .panel,.workspace dialog { border:1px solid #e1e9e5; border-radius:20px; background:white; box-shadow:0 3px 8px #163e3004; }
-.balance { position:relative; display:flex; flex-direction:column; overflow:hidden; border-radius:20px; padding:clamp(20px,2vw,32px); color:white; background:linear-gradient(115deg,#014c3c,#08745d); }
+.tool:hover,.period button:hover { color:#2549ed; }
+.tool.solid,.workspace .primary { background:var(--color-primary); color:white; border-color:transparent; border-radius:12px; }
+.tool.solid:hover,.workspace .primary:hover { background:var(--color-petroleo); }
+.surface,.workspace .panel,.workspace dialog { border:1px solid #dbe3f4; border-radius:20px; background:white; box-shadow:0 3px 8px #10163104; }
+.balance { position:relative; display:flex; flex-direction:column; overflow:hidden; border-radius:20px; padding:clamp(20px,2vw,32px); color:white; background:linear-gradient(115deg,var(--color-brand-900),var(--color-primary)); }
 .bill-summary { display:grid; overflow:hidden; }
-.bill-summary > :first-child { background:#014c3c; color:white; }
-.bill-summary > :last-child { border-top:1px solid #eef2ef; }
+.bill-summary > :first-child { background:var(--color-petroleo); color:white; }
+.bill-summary > :last-child { border-top:1px solid #eff3ff; }
 @media(min-width:768px) {
     .bill-summary { grid-template-columns:repeat(3,1fr); }
-    .bill-summary > :last-child { border-top:0; border-left:1px solid #eef2ef; }
+    .bill-summary > :last-child { border-top:0; border-left:1px solid #eff3ff; }
 }
 @media(min-width:1024px) {
     .workspace { padding-left:var(--rail); }
@@ -1044,7 +1066,7 @@ select {
     width: 18px;
     height: 18px;
     margin: 0;
-    accent-color: #014c3c;
+    accent-color: #101a41;
 }
 .panel {
     background: white;
@@ -1052,7 +1074,7 @@ select {
     gap: 1.25rem;
     margin-top: 1.5rem;
     padding: 1.25rem;
-    border: 1px solid #dde4df;
+    border: 1px solid #dbe3f4;
     border-radius: 10px;
 }
 .panel h2 {
@@ -1073,22 +1095,61 @@ select {
 .line {
     align-items: center;
     justify-content: space-between;
-    border-bottom: 1px solid #e6ece7;
+    border-bottom: 1px solid #dbe3f4;
     padding-bottom: 1rem;
 }
 .panel input[type="checkbox"] {
     width: 18px;
     height: 18px;
-    accent-color: #419529;
+    accent-color: #2549ed;
 }
 .primary {
-    background: #317322;
+    background: #193bbd;
     color: white;
     padding: 11px 16px;
     border-radius: 6px;
     font-weight: 600;
 }
 .primary:hover {
-    background: #24571a;
+    background: #1739cf;
+}
+.workspace .entry-dialog {
+    box-shadow: 0 24px 80px #080f2b33;
+}
+.entry-dialog::backdrop {
+    background: rgb(8 15 43 / 48%);
+    backdrop-filter: blur(3px);
+}
+.entry-dialog label {
+    min-width: 0;
+    font-weight: 600;
+}
+.entry-dialog :is(input, select) {
+    min-width: 0;
+    min-height: 46px;
+    border-radius: 12px;
+    border-color: #dbe3f4;
+    padding-inline: 12px;
+    font-weight: 500;
+    background-color: white;
+}
+.entry-dialog :is(input, select, button):focus-visible,
+.entry-value:focus-within {
+    outline: 2px solid var(--color-brand-700);
+    outline-offset: 2px;
+}
+.entry-dialog .entry-value input {
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    border: none;
+    outline: none;
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: -.04em;
+}
+.entry-value input::placeholder { color: currentColor; opacity: .65; }
+@media (max-width: 639px) {
+    .entry-dialog :is(input, select) { font-size: 16px; }
 }
 </style>
