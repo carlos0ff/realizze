@@ -38,8 +38,4 @@ defineProps<{ articles: Article[] }>();
 
 <style scoped>
 .landing { background:var(--color-background) }
-.landing :deep([aria-labelledby="hero-title"]) {
-    background:radial-gradient(ellipse at 65% 115%, #537aff 0%, #2446e4 32%, transparent 70%), #101a41;
-    border-radius:0 0 clamp(24px,5vw,80px) clamp(24px,5vw,80px);
-}
 </style>
