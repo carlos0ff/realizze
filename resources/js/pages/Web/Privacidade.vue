@@ -59,7 +59,7 @@ const sections = [
                     <div class="copy space-y-4 leading-7 text-slate-700">
                         <template v-if="section.id === 'sobre'">
                             <p>Esta política cobre o site, o blog e o painel financeiro do Realizze. Você pode consultar as páginas públicas sem criar uma conta. Para salvar movimentações, metas e preferências, é preciso entrar.</p>
-                            <p>O projeto está em desenvolvimento. Para conhecer o painel sem informar valores reais, escolha <strong>Explorar demonstração</strong>. Os exemplos ficam separados dos lançamentos pessoais e vinculados à sua conta.</p>
+                            <p>O projeto está em desenvolvimento. O painel abre em modo de demonstração. Para gerenciar suas finanças, escolha <strong>Acessar meus dados</strong>. Os exemplos ficam separados dos lançamentos pessoais e vinculados à sua conta.</p>
                         </template>
                         <ul v-else-if="section.id === 'dados'">
                             <li><strong>Conta.</strong> Nome, e-mail, senha protegida por hash e data do último acesso. Na recuperação de senha, usamos um código temporário e registramos as tentativas de validação.</li>
@@ -126,6 +126,6 @@ const sections = [
 <style scoped>
 .copy :deep(ul) { list-style: disc; padding-left: 1.25rem; }
 .copy :deep(li + li) { margin-top: .65rem; }
-.copy :deep(a) { color: #00654e; text-decoration: underline; text-underline-offset: 3px; }
-.copy :deep(strong) { color: #014c3c; }
+.copy :deep(a) { color: #193bbd; text-decoration: underline; text-underline-offset: 3px; }
+.copy :deep(strong) { color: #101a41; }
 </style>

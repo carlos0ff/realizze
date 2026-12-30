@@ -9,8 +9,8 @@ import SiteFooter from '@/components/web/SiteFooter.vue'
 <template>
     <Head title="Quem somos — Realizze" />
     <SiteHeader />
-    <main class="bg-[#fefdf9] text-profundo">
-        <section class="overflow-hidden bg-[#ecfcf3]">
+    <main class="bg-[#ffffff] text-profundo">
+        <section class="overflow-hidden bg-[#e6edff]">
             <div class="mx-auto grid max-w-7xl items-center gap-7 px-5 pt-10 sm:px-10 lg:grid-cols-2 lg:gap-12 lg:pt-0">
                 <div class="lg:py-12">
                     <h1 class="text-4xl font-bold tracking-tight sm:text-5xl">Quem somos</h1>
@@ -56,7 +56,7 @@ import SiteFooter from '@/components/web/SiteFooter.vue'
                     <h2 class="text-3xl font-bold tracking-tight text-petroleo">Planeje hoje, realize amanhã.</h2>
                     <p class="mt-3 text-slate-700">Explore o painel com dados de exemplo antes de registrar suas contas.</p>
                 </div>
-                <Link :href="register()" class="flex items-center gap-3 rounded-xl bg-dourado px-6 py-4 font-bold text-petroleo transition-colors hover:bg-gold-400">
+                <Link :href="register()" class="flex items-center gap-3 rounded-xl bg-primary px-6 py-4 font-bold text-white transition-colors hover:bg-primary-hover">
                     Testar grátis por 7 dias <ArrowRight class="size-5" />
                 </Link>
             </div>
