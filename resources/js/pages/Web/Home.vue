@@ -2,6 +2,7 @@
 import { Head } from '@inertiajs/vue3';
 import SiteHeader from '@/components/web/SiteHeader.vue';
 import HomeHero from '@/components/web/HomeHero.vue';
+import FinanceGrid from '@/components/web/FinanceGrid.vue';
 import FeatureShowcase from '@/components/web/FeatureShowcase.vue';
 import ManualEntries from '@/components/web/ManualEntries.vue';
 import BlogShowcase from '@/components/web/BlogShowcase.vue';
@@ -18,10 +19,11 @@ defineProps<{ articles: Article[] }>();
 
 <template>
     <Head title="Realizze — Finanças pessoais" />
-    <div id="inicio"></div>
+    <div id="inicio" class="landing">
     <SiteHeader />
     <main>
         <HomeHero />
+        <FinanceGrid />
         <FeatureShowcase />
         <ManualEntries />
         <HomeTestimonials />
@@ -31,4 +33,13 @@ defineProps<{ articles: Article[] }>();
         <HomeCta />
     </main>
     <SiteFooter />
+    </div>
 </template>
+
+<style scoped>
+.landing { background:var(--color-background) }
+.landing :deep([aria-labelledby="hero-title"]) {
+    background:radial-gradient(ellipse at 65% 115%, #537aff 0%, #2446e4 32%, transparent 70%), #101a41;
+    border-radius:0 0 clamp(24px,5vw,80px) clamp(24px,5vw,80px);
+}
+</style>

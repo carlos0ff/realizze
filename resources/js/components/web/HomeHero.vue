@@ -11,7 +11,7 @@ import FinancePreview from './FinancePreview.vue'
             <div>
                 <h1 id="hero-title" class="text-[clamp(2.4rem,4.5vw,4rem)] leading-[1.08] font-semibold tracking-[-0.05em]">
                     Organize suas<br />finanças com<br />
-                    <span class="relative inline-block font-bold text-[#86EFAC]">praticidade.<svg
+                    <span class="relative inline-block font-bold text-brand-300">praticidade.<svg
                         aria-hidden="true"
                         viewBox="0 0 320 14"
                         preserveAspectRatio="none"
@@ -23,7 +23,7 @@ import FinancePreview from './FinancePreview.vue'
                 <p class="mt-7 max-w-[27rem] text-lg leading-relaxed text-white/90 xl:text-xl">
                     Veja quanto entrou, para onde foi seu dinheiro e quanto sobrou para os seus planos.
                 </p>
-                <Link :href="register()" class="mt-8 inline-flex items-center gap-3 rounded-xl bg-dourado py-2 pr-2 pl-5 font-semibold text-petroleo transition-colors hover:bg-gold-400 focus-visible:ring-2 focus-visible:ring-white sm:gap-5 sm:pl-6">
+                <Link :href="register()" class="mt-8 inline-flex items-center gap-3 rounded-xl bg-primary ring-1 ring-white/30 py-2 pr-2 pl-5 font-semibold text-white transition-colors hover:bg-primary-hover focus-visible:ring-2 focus-visible:ring-white sm:gap-5 sm:pl-6">
                     Testar grátis por 7 dias
                     <span class="grid size-10 place-items-center rounded-lg"><ArrowRight class="size-5" aria-hidden="true" /></span>
                 </Link>

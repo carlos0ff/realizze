@@ -33,7 +33,7 @@ const questions = [
 </script>
 
 <template>
-    <section id="perguntas-frequentes" aria-labelledby="faq-title" class="scroll-mt-16 bg-[#f5f9f7] text-profundo">
+    <section id="perguntas-frequentes" aria-labelledby="faq-title" class="scroll-mt-16 bg-[#f4f7ff] text-profundo">
         <div class="site-wrap grid gap-9 py-14 lg:grid-cols-[2fr_3fr] lg:gap-16 lg:py-24">
             <div>
                 <div class="mb-5 inline-flex items-center gap-2 text-sm font-semibold text-petroleo">

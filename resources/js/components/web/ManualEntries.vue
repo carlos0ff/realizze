@@ -136,87 +136,87 @@ onUnmounted(() => {
                     </li>
                 </ol>
                 <div class="flex flex-wrap gap-3 text-sm font-semibold text-petroleo sm:text-base">
-                    <Link :href="register()" class="inline-flex items-center justify-center gap-3 rounded-xl bg-dourado px-5 py-4 transition-colors hover:bg-gold-400">
+                    <Link :href="register()" class="inline-flex items-center justify-center gap-3 rounded-xl bg-primary px-5 py-4 text-white transition-colors hover:bg-primary-hover">
                         Testar grátis por 7 dias <ArrowRight aria-hidden="true" class="size-4" />
                     </Link>
                     <Link :href="recursos()" class="rounded-xl border border-white/60 px-5 py-4 text-white transition-colors hover:bg-white hover:text-petroleo">Ver recursos</Link>
                 </div>
             </div>
 
-            <figure ref="preview" class="window relative mx-auto w-full max-w-[820px] overflow-hidden rounded-3xl border border-[#dce6e1] bg-white text-[#172f2b] shadow-2xl lg:mx-0">
+            <figure ref="preview" class="window relative mx-auto w-full max-w-[820px] overflow-hidden rounded-3xl border border-[#dbe3f4] bg-white text-[#101631] shadow-2xl lg:mx-0">
                 <figcaption class="sr-only">Simulação de lançamento no Realizze. O cursor preenche o valor, escolhe a categoria e confirma a atualização do saldo.</figcaption>
                 <div>
-                    <div aria-hidden="true" class="flex h-9 items-center gap-2 bg-[#eef3f1] pl-6">
+                    <div aria-hidden="true" class="flex h-9 items-center gap-2 bg-[#eff3ff] pl-6">
                         <span class="size-2.5 rounded-full bg-[#ff5f57]"></span>
                         <span class="size-2.5 rounded-full bg-[#ffbd2e]"></span>
                         <span class="size-2.5 rounded-full bg-[#28c840]"></span>
                     </div>
-                    <div class="flex items-center gap-3 border-b border-[#e2e9e6] bg-white px-4 py-2 text-slate-500">
+                    <div class="flex items-center gap-3 border-b border-[#dbe3f4] bg-white px-4 py-2 text-slate-500">
                         <ArrowLeft class="size-4" /><ArrowRight class="size-4" /><RotateCw class="size-3.5" />
-                        <Link :href="dashboard()" aria-label="Abrir o painel do Realizze em /app" class="flex-1 rounded-full bg-[#f4f7f6] px-4 py-1 text-xs font-semibold text-petroleo hover:underline">{{ dashboard.url() }}</Link>
+                        <Link :href="dashboard()" aria-label="Abrir o painel do Realizze em /app" class="flex-1 rounded-full bg-[#f4f7ff] px-4 py-1 text-xs font-semibold text-petroleo hover:underline">{{ dashboard.url() }}</Link>
                     </div>
                     <div aria-hidden="true" class="flex min-w-0">
-                        <div class="hidden shrink-0 flex-col bg-[#073c35] p-3 text-[11px] text-[#d3e7df] sm:flex">
+                        <div class="hidden shrink-0 flex-col bg-[#101a41] p-3 text-[11px] text-[#ccdaff] sm:flex">
                             <img src="/images/brand/realizze.svg" alt="" class="mb-2 ml-2 mt-3 w-23" />
                             <template v-for="([icon, label], index) in navigation" :key="label">
-                                <p v-if="[0, 2, 8].includes(index)" class="mt-4 mb-1 px-2 text-[9px] font-bold tracking-widest text-[#9fc7bb] uppercase">
+                                <p v-if="[0, 2, 8].includes(index)" class="mt-4 mb-1 px-2 text-[9px] font-bold tracking-widest text-[#97b5ff] uppercase">
                                     {{ index === 0 ? 'Principal' : index === 2 ? 'Finanças' : 'Minha conta' }}
                                 </p>
-                                <div class="flex items-center gap-2 rounded-lg px-2 py-2.5" :class="{ 'bg-[#c5f69e] font-bold text-[#073c35]': label === 'Movimentações' }">
+                                <div class="flex items-center gap-2 rounded-lg px-2 py-2.5" :class="{ 'bg-[#ccdaff] font-bold text-[#101a41]': label === 'Movimentações' }">
                                     <component :is="icon" class="size-4" />{{ label }}
                                 </div>
                             </template>
                         </div>
-                        <div class="min-w-0 flex-1 bg-[#f4f7f6] p-3 sm:p-6">
-                            <div class="-mx-3 -mt-3 mb-5 flex flex-wrap items-center justify-between gap-2 border-b border-[#e2e9e6] bg-white p-3 sm:-mx-6 sm:-mt-6 sm:px-6 sm:py-4">
+                        <div class="min-w-0 flex-1 bg-[#f4f7ff] p-3 sm:p-6">
+                            <div class="-mx-3 -mt-3 mb-5 flex flex-wrap items-center justify-between gap-2 border-b border-[#dbe3f4] bg-white p-3 sm:-mx-6 sm:-mt-6 sm:px-6 sm:py-4">
                                 <span class="text-base font-bold sm:text-xl">Movimentações</span>
-                                <span class="rounded-full bg-[#e5f7ef] px-2 py-1 text-[11px] font-semibold text-petroleo">Demonstração</span>
+                                <span class="rounded-full bg-[#e6edff] px-2 py-1 text-[11px] font-semibold text-petroleo">Demonstração</span>
                             </div>
-                            <div class="flex gap-6 border-b border-[#dce6e1] text-xs text-slate-500">
-                                <span class="border-b-2 border-petroleo pb-3 font-semibold text-emerald-700">Novo lançamento</span>
+                            <div class="flex gap-6 border-b border-[#dbe3f4] text-xs text-slate-500">
+                                <span class="border-b-2 border-petroleo pb-3 font-semibold text-brand-700">Novo lançamento</span>
                                 Histórico
                             </div>
                             <div class="mt-5 flex items-start gap-4">
-                                <div class="min-w-0 flex-1 rounded-2xl border border-[#dce6e1] bg-white shadow-sm p-3 sm:p-5">
+                                <div class="min-w-0 flex-1 rounded-2xl border border-[#dbe3f4] bg-white shadow-sm p-3 sm:p-5">
                                     <div :key="entry.name" class="entry-heading flex items-center gap-3">
-                                        <span class="grid size-11 place-items-center rounded-full" :class="entry.cents > 0 ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-800'"><component :is="entry.icon" class="size-5" /></span>
+                                        <span class="grid size-11 place-items-center rounded-full" :class="entry.cents > 0 ? 'bg-brand-100 text-brand-700' : 'bg-amber-100 text-amber-800'"><component :is="entry.icon" class="size-5" /></span>
                                         <div><p class="font-bold">{{ entry.name }}</p><p class="text-xs text-slate-500">Conta corrente</p></div>
                                         <div class="ml-auto flex gap-1">
-                                            <span v-for="(item, index) in examples" :key="item.name" class="h-1.5 rounded-full transition-all duration-500 motion-reduce:transition-none" :class="current === index ? 'w-5 bg-emerald-400' : 'w-1.5 bg-slate-200'"></span>
+                                            <span v-for="(item, index) in examples" :key="item.name" class="h-1.5 rounded-full transition-all duration-500 motion-reduce:transition-none" :class="current === index ? 'w-5 bg-brand-400' : 'w-1.5 bg-slate-200'"></span>
                                         </div>
                                     </div>
                                     <div class="relative mt-6 space-y-3 text-xs sm:text-sm">
                                         <div class="flex h-12 items-center justify-between rounded-lg border px-3 transition-colors" :class="time >= 850 && step === 0 ? 'border-petroleo' : 'border-slate-200'">
                                             <span>{{ entry.cents > 0 ? 'Receita' : 'Despesa' }}</span>
-                                            <span class="border-r-2 pr-1 font-semibold tabular-nums" :class="[entry.cents > 0 ? 'text-emerald-700' : 'text-rose-600', time >= 850 && step === 0 ? 'border-petroleo' : 'border-transparent']">{{ amount }}</span>
+                                            <span class="border-r-2 pr-1 font-semibold tabular-nums" :class="[entry.cents > 0 ? 'text-brand-700' : 'text-rose-600', time >= 850 && step === 0 ? 'border-petroleo' : 'border-transparent']">{{ amount }}</span>
                                         </div>
                                         <div class="relative flex h-12 items-center justify-between rounded-lg border px-3 transition-colors" :class="open ? 'border-petroleo' : 'border-slate-200'">
                                             <span>Categoria</span>
                                             <span class="flex items-center gap-1 font-semibold">{{ selected ? entry.options[entry.choice] : 'Selecionar' }} <ChevronDown class="size-4 transition-transform" :class="{ 'rotate-180': open }" /></span>
                                             <div class="absolute inset-x-0 top-full z-10 mt-1 origin-top rounded-lg border border-slate-200 bg-white p-1 shadow-lg transition-transform duration-200 motion-reduce:transition-none" :class="open ? 'scale-y-100' : 'scale-y-0'">
-                                                <div v-for="(option, index) in entry.options" :key="option" class="flex h-9 items-center justify-between rounded-md px-3 transition-colors" :class="{ 'bg-emerald-100 text-emerald-700': time >= 4250 && index === entry.choice }">
+                                                <div v-for="(option, index) in entry.options" :key="option" class="flex h-9 items-center justify-between rounded-md px-3 transition-colors" :class="{ 'bg-brand-100 text-brand-700': time >= 4250 && index === entry.choice }">
                                                     {{ option }} <Check v-if="index === entry.choice && selected" class="size-4" />
                                                 </div>
                                             </div>
                                         </div>
                                         <div class="flex h-12 items-center justify-center gap-2 rounded-lg font-semibold transition-all duration-300"
-                                            :class="[saved ? 'bg-emerald-100 text-emerald-700' : 'bg-petroleo text-white', { 'scale-95': pressing && selected && !saved }]">
+                                            :class="[saved ? 'bg-brand-100 text-brand-700' : 'bg-petroleo text-white', { 'scale-95': pressing && selected && !saved }]">
                                             <Check v-if="saved" class="confirmation size-4" />
                                             {{ saved ? 'Lançamento confirmado' : 'Confirmar lançamento' }}
                                         </div>
                                         <MousePointer2 :style="pointer" class="pointer-events-none absolute z-20 size-7 origin-top-left fill-petroleo text-white drop-shadow-sm transition-[left,top,scale] duration-[650ms,650ms,140ms] ease-in-out motion-reduce:hidden" :class="{ 'scale-75': pressing }" :stroke-width="1.5" />
-                                        <div class="mt-5 rounded-xl bg-[#e5f7ef] p-4 text-petroleo">
+                                        <div class="mt-5 rounded-xl bg-[#e6edff] p-4 text-petroleo">
                                             <p class="text-xs">{{ saved ? 'Saldo atualizado' : 'Saldo anterior' }}</p>
                                             <p class="mt-1 text-xl font-bold tabular-nums">{{ currency.format(balance / 100) }}</p>
                                         </div>
                                     </div>
                                 </div>
-                                <div class="history hidden w-48 shrink-0 rounded-xl border border-[#dce6e1] bg-white shadow-sm p-4">
+                                <div class="history hidden w-48 shrink-0 rounded-xl border border-[#dbe3f4] bg-white shadow-sm p-4">
                                     <p class="mb-2 text-sm font-semibold">Neste exemplo</p>
-                                    <div v-for="(item, i) in examples" :key="item.name" class="flex items-center gap-2 border-t border-[#dce6e1] py-4 text-xs text-slate-600">
+                                    <div v-for="(item, i) in examples" :key="item.name" class="flex items-center gap-2 border-t border-[#dbe3f4] py-4 text-xs text-slate-600">
                                         <component :is="item.icon" class="size-4" />
                                         {{ item.name }}
-                                        <Check v-if="i < current || (i === current && saved)" class="ml-auto size-4 text-emerald-700"/>
+                                        <Check v-if="i < current || (i === current && saved)" class="ml-auto size-4 text-brand-700"/>
                                     </div>
                                 </div>
                             </div>

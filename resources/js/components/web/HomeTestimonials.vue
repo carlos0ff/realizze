@@ -15,11 +15,11 @@ const rows = [testimonials.slice(0, 4), testimonials.slice(4)]
 </script>
 
 <template>
-    <section aria-labelledby="voices-title" class="w-full overflow-hidden bg-[#f5f9f7] py-14 lg:py-20">
+    <section aria-labelledby="voices-title" class="w-full overflow-hidden bg-[#f4f7ff] py-14 lg:py-20">
         <div class="mx-auto mb-9 max-w-xl px-5 text-center">
             <h2 id="voices-title" class="text-3xl leading-tight font-bold tracking-tight text-profundo sm:text-4xl">
                 O Realizze no dia a dia
-                <span class="block text-[#014C3C]">de quem cuida das contas</span>
+                <span class="block text-[#101a41]">de quem cuida das contas</span>
             </h2>
             <p class="mt-3 text-sm text-slate-600">Depoimentos ilustrativos com personagens fictícios</p>
         </div>
@@ -27,9 +27,9 @@ const rows = [testimonials.slice(0, 4), testimonials.slice(4)]
             <div v-for="(row, i) in rows" :key="i" class="track">
                 <ul v-for="copy in 4" :key="copy" :aria-hidden="copy !== 1" class="flex shrink-0 gap-5 pr-5">
                     <li v-for="[photo, name, topic, quote] in row" :key="photo"
-                        class="flex w-[min(82vw,380px)] shrink-0 flex-col rounded-2xl border border-[#dce6e1] bg-white p-6">
-                        <h3 class="mb-4 flex items-center justify-between gap-3 text-sm font-semibold text-[#014C3C]">
-                            {{ topic }} <Quote class="size-5 text-emerald-700" aria-hidden="true" />
+                        class="flex w-[min(82vw,380px)] shrink-0 flex-col rounded-2xl border border-[#dbe3f4] bg-white p-6">
+                        <h3 class="mb-4 flex items-center justify-between gap-3 text-sm font-semibold text-[#101a41]">
+                            {{ topic }} <Quote class="size-5 text-brand-700" aria-hidden="true" />
                         </h3>
                         <blockquote class="mb-5 flex-1 text-[15px] leading-relaxed text-slate-700">{{ quote }}</blockquote>
                         <div class="flex items-center gap-3 font-bold text-profundo">

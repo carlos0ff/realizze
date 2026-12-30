@@ -66,7 +66,7 @@ const chart = 'conic-gradient(' + categories.map((item, index) => {
     padding: 2.4cqw;
     border-radius: 2.5cqw;
     background: white;
-    box-shadow: 0 12px 32px #0F0F1524, 0 2px 5px #0F0F1508;
+    box-shadow: 0 12px 32px #10163124, 0 2px 5px #10163108;
 }
 
 @media (prefers-reduced-motion: no-preference) {
