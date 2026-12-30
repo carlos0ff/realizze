@@ -43,7 +43,7 @@ const menuOpen = ref(false)
                 <Link :href="login()" class="header-link hidden min-h-11 items-center gap-3 font-medium sm:flex">
                     <LoginIcon /> <span>Acessar conta</span>
                 </Link>
-                <Link :href="register()" class="inline-flex h-10 items-center rounded-xl bg-dourado px-3 text-xs font-semibold text-petroleo whitespace-nowrap transition-colors hover:bg-gold-400 focus-visible:ring-2 focus-visible:ring-white max-[360px]:px-2 max-[360px]:text-[11px] sm:px-[18px] sm:text-sm">
+                <Link :href="register()" class="inline-flex h-10 items-center rounded-xl bg-primary ring-1 ring-white/30 px-3 text-xs font-semibold text-white whitespace-nowrap transition-colors hover:bg-primary-hover focus-visible:ring-2 focus-visible:ring-white max-[360px]:px-2 max-[360px]:text-[11px] sm:px-[18px] sm:text-sm">
                     Testar grátis por 7 dias
                 </Link>
                 <button type="button" aria-controls="principal" :aria-expanded="menuOpen" :aria-label="menuOpen ? 'Fechar menu' : 'Abrir menu'"

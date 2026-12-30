@@ -12,17 +12,17 @@
     --font-sans: 'Plus Jakarta Sans Variable', ui-sans-serif, system-ui, sans-serif;
     --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
-    --color-brand-50: #F2F8F5;
-    --color-brand-100: #DAF1E6;
-    --color-brand-200: #C9E8D9;
-    --color-brand-300: #B5DCC9;
-    --color-brand-400: #A5D2BC;
-    --color-brand-500: #80C2A2;
-    --color-brand-600: #00A075;
-    --color-brand-700: #008060;
-    --color-brand-800: #00654E;
-    --color-brand-900: #014C3C;
-    --color-brand-950: #002F26;
+    --color-brand-50: #f4f7ff;
+    --color-brand-100: #e6edff;
+    --color-brand-200: #ccdaff;
+    --color-brand-300: #abc3ff;
+    --color-brand-400: #97b5ff;
+    --color-brand-500: #7691ff;
+    --color-brand-600: #365cff;
+    --color-brand-700: #2549ed;
+    --color-brand-800: #193bbd;
+    --color-brand-900: #101a41;
+    --color-brand-950: #080f2b;
 
     --color-gold-50: #FFFCE7;
     --color-gold-100: #FFFBC1;
@@ -45,14 +45,14 @@
     --color-onyx-700: #505279;
     --color-onyx-800: #424462;
     --color-onyx-900: #393A53;
-    --color-onyx-950: #0F0F15;
+    --color-onyx-950: #101631;
 
     --color-floresta: var(--color-brand-800);
     --color-petroleo: var(--color-brand-900);
     --color-menta: var(--color-brand-50);
     --color-profundo: var(--color-onyx-950);
-    --color-creme: var(--color-gold-50);
-    --color-dourado: var(--color-gold-500);
+    --color-creme: #eff3ff;
+    --color-dourado: #aecaff;
 
     /* ==========================================
        SUPERFÍCIES
@@ -78,8 +78,8 @@
        AÇÕES E INTERAÇÕES
     ========================================== */
 
-    --color-primary: var(--color-petroleo);
-    --color-primary-hover: var(--color-brand-950);
+    --color-primary: #294fff;
+    --color-primary-hover: #1739cf;
     --color-primary-active: var(--color-brand-950);
     --color-primary-focus: var(--color-floresta);
     --color-accent: var(--color-dourado);
@@ -96,8 +96,8 @@
        STATUS E FEEDBACK
     ========================================== */
 
-    --color-success: var(--color-floresta);
-    --color-success-light: var(--color-brand-100);
+    --color-success: #047857;
+    --color-success-light: #d1fae5;
 
     --color-error: #B91C1C;
     --color-error-light: #FEE2E2;
@@ -112,7 +112,7 @@
        FINANÇAS
     ========================================== */
 
-    --color-income: var(--color-floresta);
+    --color-income: var(--color-success);
     --color-expense: #B91C1C;
     --color-transfer: var(--color-profundo);
     --color-investment: var(--color-gold-800);
@@ -121,6 +121,10 @@
 }
 
 @layer base {
+    :focus-visible {
+        outline: 2px solid var(--color-brand-500);
+        outline-offset: 3px;
+    }
     body {
         background-color: var(--color-background);
         font-family: var(--font-sans);

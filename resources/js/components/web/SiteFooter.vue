@@ -14,7 +14,7 @@ const links = [
 </script>
 
 <template>
-    <footer class="w-full bg-[#f5f5f5] text-slate-800">
+    <footer class="w-full bg-[#f4f7ff] text-slate-800">
         <div class="border-b border-slate-200">
             <div class="site-wrap flex flex-col items-center justify-between gap-6 py-8 lg:flex-row lg:py-10">
                 <Link :href="home()" aria-label="Realizze, início" class="shrink-0">
@@ -67,19 +67,19 @@ const links = [
     position: absolute;
     inset: auto 0 -5px;
     height: 2px;
-    background: #008060;
+    background: #2549ed;
     border-radius: 2px;
     transform: scaleX(0);
     transform-origin: left;
     transition: transform .25s ease-out;
 }
-.footer-link:is(:hover, :focus-visible) { color: #00654e; }
+.footer-link:is(:hover, :focus-visible) { color: #193bbd; }
 .footer-link:is(:hover, :focus-visible)::after { transform: scaleX(1); }
 @media (prefers-reduced-motion: reduce) {
     .footer-link, .footer-link::after { transition: none; }
 }
 nav a:not(.footer-link):is(:hover, :focus-visible) {
-    color: #014c3c;
+    color: #101a41;
     text-decoration: underline;
     text-underline-offset: 5px;
 }
@@ -96,9 +96,9 @@ nav a:not(.footer-link):is(:hover, :focus-visible) {
 .social svg { width: 16px; height: 16px; }
 .social:is(:hover, :focus-visible) {
     color: white;
-    background-color: #014c3c;
-    border-color: #014c3c;
-    box-shadow: 0 5px 12px #014c3c26;
+    background-color: #101a41;
+    border-color: #101a41;
+    box-shadow: 0 5px 12px #101a4126;
 }
 @media (prefers-reduced-motion: no-preference) {
     .social:is(:hover, :focus-visible) { transform: translateY(-3px); }
