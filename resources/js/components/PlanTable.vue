@@ -43,7 +43,7 @@ function saving(p: PlanOption) {
             </thead>
             <tbody>
                 <tr v-for="p in plans" :key="p.id" class="cursor-pointer border-t border-brand-100 transition-colors hover:bg-brand-50"
-                    :class="{ 'bg-[#effaf4]': selected.id === p.id }" @click="choice = p.id">
+                    :class="{ 'bg-[#eff3ff]': selected.id === p.id }" @click="choice = p.id">
                     <th scope="row" class="py-5 pl-3 @lg:pl-7">
                         <button type="button" class="flex cursor-pointer items-center gap-2 text-left text-petroleo" :aria-pressed="selected.id === p.id">
                             <CircleCheck v-if="selected.id === p.id" class="size-5 shrink-0 fill-floresta text-white" />
